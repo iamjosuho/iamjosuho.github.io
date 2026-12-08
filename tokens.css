@@ -1,13 +1,7 @@
 /* ============================================================
-   Zic Zhao 個人網站設計系統 — 八字色彩 Tokens
-   命理依據：乾造 壬申 癸卯 辛巳 甲午（辛金日主，食傷生財格）
-   策略：B（本命）為主、A（補運）為輔，light/dark 雙模式
-   ------------------------------------------------------------
-   五行對應：
-   金（辛，日主）  → metal  中性色階（鉑銀、暖灰）
-   水（壬癸，食傷）→ water  主色（深邃藍，才華與表達）
-   木火（甲/財官） → gold   點綴色（暖金，財星）
-   土（印，喜神）  → 淺色模式底色（暖米白，補運）
+   Josuho (Shou-Hao Zhao) — Craft Design System Tokens
+   Preserves personal Bazi palette (Metal / Water / Gold / Earth)
+   elevated for Linear / Rauno Freiberg precision dark & light modes.
    ============================================================ */
 
 :root {
@@ -47,79 +41,85 @@
   --gold-800: #4F3D16;
   --gold-900: #33270F;
 
-  /* ---- Semantic: 五行語意色 ---- */
-  --color-success: #3E7C4F;  /* 木 */
-  --color-warning: #B4690E;  /* 火（暖橙） */
-  --color-error:   #B3392F;  /* 火（赤） */
-  --color-info:    var(--water-500); /* 水 */
+  /* ---- Semantic status ---- */
+  --status-live:    #34D399;
+  --color-success:  #3E7C4F;
+  --color-warning:  #B4690E;
+  --color-error:    #B3392F;
+
+  /* ---- Typography & Layout ---- */
+  --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Newsreader', 'Noto Serif TC', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --max-width: 920px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  --ease-craft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ---- Light mode（預設）：土金補運底 ---- */
+/* ---- Dark mode (Default — Linear / Rauno Obsidian Craft) ---- */
 :root,
-[data-theme="light"] {
-  --bg-primary:    #FAF7F2;          /* 暖米白（土，喜神） */
-  --bg-secondary:  #F2EDE4;
-  --surface:       #FFFFFF;
-  --surface-raised:#FFFFFF;
-  --border:        #E3DCCE;
-  --border-strong: var(--metal-300);
-
-  --text-primary:  #1C2430;          /* 藍黑（水墨） */
-  --text-secondary:#5A6472;
-  --text-muted:    var(--metal-600);
-  --text-inverse:  #FAF8F4;
-
-  --brand:         var(--water-600); /* 主色：深邃藍 */
-  --brand-hover:   var(--water-700);
-  --brand-subtle:  var(--water-50);
-  --accent:        var(--gold-600);  /* 點綴：暖金（文字級） */
-  --accent-decor:  var(--gold-400);  /* 點綴：暖金（裝飾級，勿當文字） */
-  --link:          var(--water-600);
-  --focus-ring:    var(--water-400);
-}
-
-/* ---- Dark mode（v1.2）：更深的暖黑底 ---- */
 [data-theme="dark"] {
-  --bg-primary:    #120F0C;          /* 更深的暖黑底（土，喜神） */
-  --bg-secondary:  #181410;
-  --surface:       #1D1814;          /* 卡片 */
-  --surface-raised:#26211C;          /* 原 surface 值下移遞補 */
-  --border:        #332C25;
-  --border-strong: #453D33;
+  --bg-primary:       #0C0B0A;
+  --bg-secondary:     #12100E;
+  --surface:          #151311;
+  --surface-raised:   #1C1916;
+  --surface-glass:    rgba(12, 11, 10, 0.78);
+  --border:           rgba(237, 234, 227, 0.085);
+  --border-hover:     rgba(237, 234, 227, 0.17);
+  --border-strong:    rgba(237, 234, 227, 0.24);
 
-  --text-primary:  #EDEAE3;          /* 月白（辛金） */
-  --text-secondary:#B3AB9E;
-  --text-muted:    var(--metal-400);          /* 調亮，維持對比度 */
-  --text-inverse:  #120F0C;          /* 跟隨新底色 */
+  --text-primary:     #F2EFE9;
+  --text-secondary:   #ABA499;
+  --text-muted:       #777168;
+  --text-inverse:     #0C0B0A;
 
-  --brand:         var(--water-300);
-  --brand-hover:   var(--water-200);
-  --brand-subtle:  var(--water-800);
-  --accent:        var(--gold-300);
-  --accent-decor:  var(--gold-400);
-  --link:          var(--water-300);
-  --focus-ring:    var(--water-400);
+  --brand:            var(--water-300);
+  --brand-hover:      var(--water-200);
+  --brand-subtle:     rgba(133, 174, 200, 0.1);
+  --brand-border:     rgba(133, 174, 200, 0.26);
+
+  --accent:           var(--gold-300);
+  --accent-subtle:    rgba(217, 185, 92, 0.1);
+  --accent-border:    rgba(217, 185, 92, 0.28);
+
+  --spotlight:        rgba(133, 174, 200, 0.09);
+  --grid-line:        rgba(237, 234, 227, 0.035);
+  --shadow-modal:     0 24px 64px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(237, 234, 227, 0.1);
+  --focus-ring:       var(--water-400);
 }
 
-/* 跟隨系統偏好（未手動指定 data-theme 時） */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg-primary:    #120F0C;
-    --bg-secondary:  #181410;
-    --surface:       #1D1814;
-    --surface-raised:#26211C;
-    --border:        #332C25;
-    --border-strong: #453D33;
-    --text-primary:  #EDEAE3;
-    --text-secondary:#B3AB9E;
-    --text-muted:    var(--metal-400);
-    --text-inverse:  #120F0C;
-    --brand:         var(--water-300);
-    --brand-hover:   var(--water-200);
-    --brand-subtle:  var(--water-800);
-    --accent:        var(--gold-300);
-    --accent-decor:  var(--gold-400);
-    --link:          var(--water-300);
-    --focus-ring:    var(--water-400);
-  }
+/* ---- Light mode (Warm Alabaster — 土金補運底) ---- */
+[data-theme="light"] {
+  --bg-primary:       #FAF8F4;
+  --bg-secondary:     #F3EFE7;
+  --surface:          #FFFFFF;
+  --surface-raised:   #F7F4EE;
+  --surface-glass:    rgba(250, 248, 244, 0.82);
+  --border:           rgba(28, 36, 48, 0.09);
+  --border-hover:     rgba(28, 36, 48, 0.18);
+  --border-strong:    rgba(28, 36, 48, 0.28);
+
+  --text-primary:     #161C24;
+  --text-secondary:   #525B67;
+  --text-muted:       #7A756B;
+  --text-inverse:     #FAF8F4;
+
+  --brand:            var(--water-600);
+  --brand-hover:      var(--water-700);
+  --brand-subtle:     rgba(43, 87, 122, 0.08);
+  --brand-border:     rgba(43, 87, 122, 0.24);
+
+  --accent:           var(--gold-600);
+  --accent-subtle:    rgba(140, 109, 31, 0.09);
+  --accent-border:    rgba(140, 109, 31, 0.26);
+
+  --spotlight:        rgba(43, 87, 122, 0.06);
+  --grid-line:        rgba(28, 36, 48, 0.035);
+  --shadow-modal:     0 20px 50px rgba(22, 28, 36, 0.14), 0 0 0 1px rgba(28, 36, 48, 0.08);
+  --focus-ring:       var(--water-500);
 }

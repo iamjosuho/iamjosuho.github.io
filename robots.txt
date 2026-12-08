@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://iamjosuho.github.io/sitemap.xml
+Sitemap: https://josuho.com/sitemap.xml
