@@ -19,8 +19,8 @@ body {
   background: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 16.5px;
+  line-height: 1.7;
   overflow-x: hidden;
   transition: background-color 0.25s var(--ease-craft), color 0.25s var(--ease-craft);
 }
@@ -95,7 +95,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -122,7 +122,7 @@ a {
 }
 
 .nav-links a {
-  font-size: 13px;
+  font-size: 14.5px;
   color: var(--text-secondary);
   transition: color 0.18s ease;
 }
@@ -242,12 +242,12 @@ a {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  padding: 5px 11px;
+  padding: 6px 13px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border);
   background: var(--surface);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-secondary);
   margin-bottom: 22px;
 }
@@ -258,10 +258,10 @@ a {
 }
 
 .hero-title {
-  font-size: clamp(28px, 3.8vw, 40px);
+  font-size: clamp(32px, 4.2vw, 46px);
   font-weight: 600;
   letter-spacing: -0.035em;
-  line-height: 1.15;
+  line-height: 1.18;
   color: var(--text-primary);
   margin-bottom: 18px;
 }
@@ -273,10 +273,10 @@ a {
 }
 
 .hero-lead {
-  font-size: 16px;
-  line-height: 1.72;
+  font-size: 17.5px;
+  line-height: 1.75;
   color: var(--text-secondary);
-  max-width: 560px;
+  max-width: 580px;
   margin-bottom: 28px;
 }
 
@@ -289,19 +289,19 @@ a {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  height: 36px;
-  padding: 0 14px;
+  height: 40px;
+  padding: 0 16px;
   border-radius: var(--radius-sm);
   background: var(--text-primary);
   color: var(--text-inverse);
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 500;
   border: 1px solid transparent;
   cursor: pointer;
@@ -318,12 +318,12 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 36px;
-  padding: 0 12px;
+  height: 40px;
+  padding: 0 14px;
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--text-primary);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 500;
   border: 1px solid var(--border);
   cursor: pointer;
@@ -397,20 +397,20 @@ a {
 
 .metric-val {
   font-family: var(--font-mono);
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 600;
   letter-spacing: -0.03em;
   color: var(--text-primary);
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
 .metric-val .unit {
   color: var(--brand);
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .metric-label {
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--text-muted);
 }
 
@@ -439,7 +439,7 @@ a {
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -451,17 +451,17 @@ a {
 }
 
 .section-title {
-  font-size: clamp(22px, 3vw, 28px);
+  font-size: clamp(26px, 3.2vw, 34px);
   font-weight: 600;
   letter-spacing: -0.03em;
-  line-height: 1.22;
+  line-height: 1.24;
   color: var(--text-primary);
 }
 
 .section-note {
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--text-muted);
-  max-width: 340px;
+  max-width: 380px;
   text-align: right;
 }
 
@@ -502,10 +502,10 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: var(--radius-pill);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   border: 1px solid var(--border);
   background: var(--bg-secondary);
   color: var(--text-secondary);
@@ -524,17 +524,17 @@ a {
 }
 
 .platform-title {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 600;
   letter-spacing: -0.025em;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .platform-summary {
-  font-size: 14.5px;
+  font-size: 16px;
   color: var(--text-secondary);
-  max-width: 600px;
-  line-height: 1.68;
+  max-width: 660px;
+  line-height: 1.72;
 }
 
 /* Interactive Topology Canvas */
@@ -627,7 +627,7 @@ a {
   align-items: center;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-muted);
@@ -639,7 +639,7 @@ a {
 }
 
 .topo-node-name {
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -665,16 +665,16 @@ a {
 
 .inspector-title {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--brand);
   margin-bottom: 4px;
 }
 
 .inspector-desc {
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--text-secondary);
-  line-height: 1.55;
+  line-height: 1.65;
 }
 
 .inspector-metric {
@@ -685,7 +685,7 @@ a {
 
 .inspector-metric-val {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--accent);
   white-space: nowrap;
@@ -693,7 +693,7 @@ a {
 
 .inspector-metric-label {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -708,20 +708,20 @@ a {
 
 .pillar-cell {
   background: var(--surface);
-  padding: 20px 22px;
+  padding: 22px 24px;
 }
 
 .pillar-title {
-  font-size: 13.5px;
+  font-size: 15.5px;
   font-weight: 600;
   margin-bottom: 6px;
   color: var(--text-primary);
 }
 
 .pillar-desc {
-  font-size: 13px;
+  font-size: 14.5px;
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 /* ============================================================
@@ -773,44 +773,44 @@ a {
   gap: 10px;
   margin-bottom: 12px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
 }
 
 .card-metric-tag {
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--brand-border);
   background: var(--brand-subtle);
   color: var(--brand);
-  font-size: 10.5px;
+  font-size: 12px;
 }
 
 .card-title {
-  font-size: 16px;
+  font-size: 18.5px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   color: var(--text-primary);
 }
 
 .card-desc {
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--text-secondary);
-  line-height: 1.65;
-  margin-bottom: 16px;
+  line-height: 1.7;
+  margin-bottom: 18px;
 }
 
 .tag-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 7px;
 }
 
 .mini-tag {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  padding: 2px 7px;
+  font-size: 12px;
+  padding: 3px 9px;
   border-radius: 4px;
   border: 1px solid var(--border);
   color: var(--text-muted);
@@ -839,20 +839,20 @@ a {
 
 .exp-period {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--text-muted);
   margin-bottom: 6px;
 }
 
 .exp-company {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--text-primary);
   letter-spacing: -0.015em;
 }
 
 .exp-role {
-  font-size: 13.5px;
+  font-size: 15.5px;
   color: var(--brand);
   font-weight: 500;
   margin-bottom: 12px;
@@ -862,22 +862,22 @@ a {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
 }
 
 .exp-bullets li {
   position: relative;
   padding-left: 16px;
-  font-size: 14px;
+  font-size: 15.5px;
   color: var(--text-secondary);
-  line-height: 1.62;
+  line-height: 1.7;
 }
 
 .exp-bullets li::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 10px;
+  top: 12px;
   width: 5px;
   height: 1px;
   background: var(--text-muted);
@@ -907,7 +907,7 @@ a {
 
 .stack-box-title {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12.5px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--accent);
@@ -917,7 +917,7 @@ a {
 .stack-items {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 7px;
 }
 
 .edu-row {
@@ -931,26 +931,26 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 16px 20px;
+  padding: 18px 22px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: var(--surface);
 }
 
 .edu-school {
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .edu-degree {
-  font-size: 13px;
+  font-size: 14.5px;
   color: var(--text-secondary);
 }
 
 .edu-year {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--text-muted);
 }
 
@@ -971,36 +971,36 @@ a {
 }
 
 .contact-title {
-  font-size: clamp(22px, 3vw, 28px);
+  font-size: clamp(26px, 3.2vw, 34px);
   font-weight: 600;
   letter-spacing: -0.03em;
   margin-bottom: 10px;
 }
 
 .contact-desc {
-  font-size: 14.5px;
+  font-size: 16px;
   color: var(--text-secondary);
-  line-height: 1.65;
-  margin-bottom: 16px;
+  line-height: 1.7;
+  margin-bottom: 18px;
 }
 
 .open-to-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 7px;
 }
 
 .contact-links {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .contact-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 15px;
+  padding: 14px 16px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: var(--bg-secondary);
@@ -1015,21 +1015,21 @@ a {
 
 .contact-row-label {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-muted);
 }
 
 .contact-row-val {
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--text-primary);
 }
 
 .contact-arrow {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-muted);
 }
 
@@ -1045,7 +1045,7 @@ a {
   justify-content: space-between;
   gap: 12px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
