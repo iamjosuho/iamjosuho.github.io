@@ -7,18 +7,18 @@
     <description>Multi-Agent 平台、雲端架構、GitOps 與工程管理實戰筆記。</description>
     <language>zh-TW</language>
     <item>
-      <title>打造 Always-on Multi-Agent 平台：從單一對話到可觀測的企業級系統</title>
-      <link>https://josuho.com/blog/always-on-multi-agent-architecture/</link>
-      <guid>https://josuho.com/blog/always-on-multi-agent-architecture/</guid>
-      <pubDate>Sun, 13 Dec 2026 16:00:00 GMT</pubDate>
-      <description>分享把企業 AI 助手從單一問答機器人升級到 Multi-Agent 平台的實戰筆記：MoE 分層架構、AG-UI / A2A / MCP 協定設計、實測基準數據、雙速人工審批與設定化擴充。</description>
-    </item>
-    <item>
       <title>先別蓋工廠：AI Agent 研發團隊該懂的 Software Factory（圖文筆記）</title>
       <link>https://josuho.com/blog/dont-build-a-software-factory/</link>
       <guid>https://josuho.com/blog/dont-build-a-software-factory/</guid>
       <pubDate>Sun, 13 Dec 2026 16:00:00 GMT</pubDate>
       <description>整理 Lauren Tan 與 Matt Palmer 關於 Software Factory 的對談精華：從工程師槓桿轉移、低／高信任迴圈、Poteto 金字塔，到縮短回饋週期與避免 Buy-hard 陷阱。</description>
+    </item>
+    <item>
+      <title>打造 Always-on Multi-Agent 平台：從單一對話到可觀測的企業級系統</title>
+      <link>https://josuho.com/blog/always-on-multi-agent-architecture/</link>
+      <guid>https://josuho.com/blog/always-on-multi-agent-architecture/</guid>
+      <pubDate>Thu, 19 Nov 2026 16:00:00 GMT</pubDate>
+      <description>分享把企業 AI 助手從單一問答機器人升級到 Multi-Agent 平台的實戰筆記：MoE 分層架構、AG-UI / A2A / MCP 協定設計、實測基準數據、雙速人工審批與設定化擴充。</description>
     </item>
   </channel>
 </rss>

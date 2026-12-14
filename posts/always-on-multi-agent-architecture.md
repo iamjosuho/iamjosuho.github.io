@@ -1,6 +1,6 @@
 ---
 title: 打造 Always-on Multi-Agent 平台：從單一對話到可觀測的企業級系統
-date: 2026-12-14
+date: 2026-11-20
 description: 分享把企業 AI 助手從單一問答機器人升級到 Multi-Agent 平台的實戰筆記：MoE 分層架構、AG-UI / A2A / MCP 協定設計、實測基準數據、雙速人工審批與設定化擴充。
 tags: [Multi-Agent, Architecture, AI Engineering]
 draft: false
