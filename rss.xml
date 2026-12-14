@@ -13,5 +13,12 @@
       <pubDate>Sun, 13 Dec 2026 16:00:00 GMT</pubDate>
       <description>分享把 AI Agent 從一次性 Demo 推進到生產環境的實戰筆記：任務編排、狀態隔離、權限邊界與可觀測性設計。</description>
     </item>
+    <item>
+      <title>先別蓋工廠：AI Agent 研發團隊該懂的 Software Factory（圖文筆記）</title>
+      <link>https://josuho.com/blog/dont-build-a-software-factory/</link>
+      <guid>https://josuho.com/blog/dont-build-a-software-factory/</guid>
+      <pubDate>Sun, 13 Dec 2026 16:00:00 GMT</pubDate>
+      <description>整理 Lauren Tan 與 Matt Palmer 關於 Software Factory 的對談精華：從工程師槓桿轉移、低／高信任迴圈、Poteto 金字塔，到縮短回饋週期與避免 Buy-hard 陷阱。</description>
+    </item>
   </channel>
 </rss>

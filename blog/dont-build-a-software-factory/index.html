@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>先別蓋工廠：AI Agent 研發團隊該懂的 Software Factory（圖文筆記） | Shou-Hao Zhao (Josuho)</title>
+  <link rel="canonical" href="https://josuho.com/blog/dont-build-a-software-factory/" />
+  <link rel="alternate" type="application/rss+xml" title="Shou-Hao Zhao (Josuho) 技術筆記 RSS" href="https://josuho.com/rss.xml" />
+  <meta name="description" content="整理 Lauren Tan 與 Matt Palmer 關於 Software Factory 的對談精華：從工程師槓桿轉移、低／高信任迴圈、Poteto 金字塔，到縮短回饋週期與避免 Buy-hard 陷阱。" />
+  <meta name="theme-color" content="#0C0B0A" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="先別蓋工廠：AI Agent 研發團隊該懂的 Software Factory（圖文筆記） | Shou-Hao Zhao (Josuho)" />
+  <meta property="og:description" content="整理 Lauren Tan 與 Matt Palmer 關於 Software Factory 的對談精華：從工程師槓桿轉移、低／高信任迴圈、Poteto 金字塔，到縮短回饋週期與避免 Buy-hard 陷阱。" />
+  <meta property="og:url" content="https://josuho.com/blog/dont-build-a-software-factory/" />
+  <meta property="og:image" content="https://josuho.com/og-preview.svg" />
+  <meta property="og:locale" content="zh_TW" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="先別蓋工廠：AI Agent 研發團隊該懂的 Software Factory（圖文筆記） | Shou-Hao Zhao (Josuho)" />
+  <meta name="twitter:description" content="整理 Lauren Tan 與 Matt Palmer 關於 Software Factory 的對談精華：從工程師槓桿轉移、低／高信任迴圈、Poteto 金字塔，到縮短回饋週期與避免 Buy-hard 陷阱。" />
+  <meta name="twitter:image" content="https://josuho.com/og-preview.svg" />
+
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../tokens.css" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../../blog.css" />
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../">
+  <div class="page-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Shou-Hao Zhao</span>
+        <span class="mono" style="color: var(--text-muted); font-weight: 400;">/ josuho</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="../../index.html#platform">Multi-Agent</a></li>
+        <li><a href="../../index.html#systems">系統實績</a></li>
+        <li><a href="../../index.html#experience">經歷</a></li>
+        <li><a href="../../index.html#stack">能力</a></li>
+        <li><a href="../../blog/" class="active">技術筆記</a></li>
+        <li><a href="../../index.html#contact">聯絡</a></li>
+      </ul>
+
+      <div class="header-controls">
+        <button type="button" class="cmd-trigger" id="cmd-trigger" aria-label="開啟快捷指令選單">
+          <span class="cmd-label">指令</span>
+          <span class="kbd">⌘K</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切換深淺主題" title="切換主題">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <div class="lang-pill" aria-label="語言切換">
+          <a href="../../index.html" class="active">繁</a>
+          <a href="../../en.html">EN</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-wrap">
+      <a href="../" class="article-back">← 回到技術筆記列表</a>
+
+      <header class="article-header">
+        <div class="article-meta">
+          <time datetime="2026-12-14">2026-12-14</time>
+          <span>·</span>
+          <span>約 10 分鐘閱讀</span>
+          <span>·</span>
+          <span>Shou-Hao Zhao (Josuho)</span>
+        </div>
+        <h1 class="article-title">先別蓋工廠：AI Agent 研發團隊該懂的 Software Factory（圖文筆記）</h1>
+        <p class="article-desc">整理 Lauren Tan 與 Matt Palmer 關於 Software Factory 的對談精華：從工程師槓桿轉移、低／高信任迴圈、Poteto 金字塔，到縮短回饋週期與避免 Buy-hard 陷阱。</p>
+        <div class="post-tags"><span class="post-tag">AI Agent</span><span class="post-tag">Software Factory</span><span class="post-tag">Engineering Culture</span><span class="post-tag">Video Notes</span></div>
+      </header>
+
+      <div class="article-grid">
+        <div class="prose">
+<blockquote><p>影片來源：<a href="https://youtu.be/1eIWOiI2JzY" target="_blank" rel="noopener noreferrer">先別蓋工廠：AI agent 研發團隊該懂的 Software Factory｜Lauren Tan × Matt Palmer</a>（Semi AI Radar 整理自 2026 年 12 月 9 日的 X 直播；講者是 React Compiler 核心團隊工程師、現任 xAI Grok Bot 團隊的 Lauren Tan <code>@poteto</code> 與同事 Matt Palmer <code>@mattyp</code>）。</p></blockquote>
+<p>最近看了一支整理 Lauren Tan 和 Matt Palmer 直播的影片，主題是這陣子工程圈很常被拿出來講的「Software Factory（軟體工廠）」。原本點開前我以為又會是一場在談全自動產線、怎麼串一堆 Agent 自動寫程式修 Bug 的分享，結果 Lauren 一開場就直接潑了一盆冷水。</p>
+<p>她用實體工廠打了個比方：如果她的工廠做出來的 T 恤品質很差，她根本不會想著去衝產量，當下要解決的是把品質弄好。她甚至把 Software Factory 叫做 weasel word（說了等於沒說的模糊詞彙），因為這個詞包山包海，反而製造出一種神祕感，讓大家誤以為非得去買某套工具或蓋某座大工廠才算跟上時代。</p>
+<p>整場 90 多分鐘的直播被整理成五個想法，我自己邊看邊對照平常帶團隊導入 AI 的經驗，有幾個點真的蠻打中我的。</p>
+<p><img src="../../assets/blog/dont-build-a-software-factory/01-five-ideas.jpg" alt="五個關鍵想法總覽" loading="lazy" /></p>
+<h2 id="工程師的槓桿正在往框架層移動">工程師的槓桿正在往框架層移動</h2>
+<p>Lauren 提到一個很有意思的例子：遊戲實況主 xQc 在直播上靠 AI 自己做出一款 Roblox 遊戲。底層效能都交給 Roblox 引擎扛，他只要專心想內容就好。</p>
+<p>這讓我想到一件事。有了 Agent 之後，「有品味的一般使用者」跟「產品工程師」之間的界線越來越模糊。以前一定要工程師動手寫的功能，現在 PM、設計師甚至非技術背景的人，只要知道自己要什麼，都能在 AI 幫忙下做出個樣子。</p>
+<p><img src="../../assets/blog/dont-build-a-software-factory/02-leverage-layers.jpg" alt="Lauren 的分層圖：工程師往框架、函式庫與語言層移動" loading="lazy" /></p>
+<p>Lauren 畫了一張分層圖，指出工程師接下來能發揮更大影響力的位置，會慢慢往上移到框架作者、函式庫維護者和程式語言設計者這幾層。她把工程師比喻成園丁：把土壤、圍欄和工具整理好，讓 Agent 和其他角色能在這個環境裡長出好程式。</p>
+<p>像她們 Grok Bot 團隊自己蓋了一套內部框架叫 Dune。她說框架本身其實沒什麼特別花俏的地方，關鍵是把團隊的工程品味寫進了架構裡。這樣一來，連平常不太寫程式的設計師或 PM，只要腦中有清楚的想法，都能放心地把一個功能從頭做到正式上線，不用提心吊膽怕自己搞垮系統。</p>
+<p>這點我很有感。平常在團隊裡推 AI 協作，光發帳號或教大家寫 Prompt 效果其實有限，真正讓產出變穩定的，往往是把共用元件、資料層邊界跟腳手架先收斂好。</p>
+<h2 id="工廠其實就是觸發器加上迴圈">工廠其實就是觸發器加上迴圈</h2>
+<p>把「軟體工廠」拆開來看，其實沒那麼玄。Lauren 畫了三個迴圈來區分團隊現在處在什麼階段：</p>
+<div class="table-wrap"><table><thead><tr><th>階段</th><th>運作方式</th><th>常見卡點</th></tr></thead><tbody><tr><td>低信任迴圈（Low Trust）</td><td>Agent 寫出品質不穩的程式，由人來驗證、找問題，再叫 Agent 改</td><td>大多數團隊都卡在這裡，人工審查變成最大瓶頸</td></tr><tr><td>高信任迴圈（High Trust）</td><td>Agent 寫出好程式，而且能自己跑驗證、自己修掉問題</td><td>需要先靠框架與檢查機制把可信度拉起來</td></tr><tr><td>工廠（Factory）</td><td>在高信任迴圈前面加上一個自動觸發器（Automated Trigger）</td><td>迴圈本身可信後，自動化才真的能放大產能</td></tr></tbody></table></div>
+<p><img src="../../assets/blog/dont-build-a-software-factory/03-three-loops.jpg" alt="三個迴圈：從低信任、高信任到軟體工廠" loading="lazy" /></p>
+<p>白板上寫著一句很直白的話：Don&#39;t automate a bad loop。這句話我覺得應該貼在每個想導入自動化 Agent 的團隊牆上。如果 Agent 寫出來的東西連單次跑都還得靠人盯，卻急著把「寫程式」這段自動化，結果只會瞬間多出一千個品質很糟的 Pull Request，既燒掉一堆 Token，又把工程師全部綁死在無止境的 Code Review 裡。</p>
+<p>Matt 在旁邊下了一個我很喜歡的定義：「A factory is a trigger and a loop.」工廠說穿了就是觸發器加上一個迴圈。觸發器可以是客戶來信、一則 Slack 訊息、每天固定排程，或是監控警報。Lauren 舉了個場景：產品剛上線，監看 Bot 發現有一成使用者的 App 會當機，就自動派 Agent 去重現問題、修好並驗證，最後才把整理好的 PR 交給值班工程師看。前提很單純，中間那個迴圈得先修到讓你放心。</p>
+<h2 id="poteto-金字塔：每糾正一次，就把檢查往上推">Poteto 金字塔：每糾正一次，就把檢查往上推</h2>
+<p>那迴圈要怎麼變可信？Lauren 畫了一個倒過來的五層金字塔，她叫它 Poteto 金字塔，越往下成本越高：</p>
+<p><img src="../../assets/blog/dont-build-a-software-factory/04-poteto-pyramid.jpg" alt="Poteto 金字塔：每糾正 Agent 一次，就把檢查往上推" loading="lazy" /></p>
+<div class="table-wrap"><table><thead><tr><th>層級（由上到下）</th><th>做法</th><th>成本與特性</th></tr></thead><tbody><tr><td>1. 程式碼本身（Codebase）</td><td>直接重構容易用錯的 API，讓這類錯誤從結構上消失</td><td>最低，改完就不會再犯</td></tr><tr><td>2. 靜態分析（Static Analysis）</td><td>型別檢查、Lint、編譯器規則</td><td>極低，程式自動擋下，確定性高</td></tr><tr><td>3. 驗證（Verification）</td><td>測試、沙盒與虛擬機實測，讓 Agent 自己跑起來檢查</td><td>中等，可反覆自動執行</td></tr><tr><td>4. 文字規則（Prose）</td><td>Rules、Skills、Prompts、<code>AGENTS.md</code></td><td>偏高，每次對話都要付 Token，且不一定照做</td></tr><tr><td>5. 人工審查（Human Review）</td><td>工程師花時間逐行審 PR</td><td>最高，算一算工程師時薪就知道多貴</td></tr></tbody></table></div>
+<p>她的原則很乾脆：每糾正 Agent 一次，就想辦法把這條檢查往上推，推到程式能自動擋下的那一層。</p>
+<p>在驗證這一層，她們團隊發版前會讓一組 Agent 在虛擬機上打開正式版，到處點擊、測試新功能，通過了才放行。Matt 聽到這段時，順手把開源界那句名言（Eric S. Raymond 的「Given enough eyeballs, all bugs are shallow.」）改了一個字，變成「Given enough tokens, all bugs are shallow.」。拿便宜的 Token 去換昂貴的人力審查，這筆帳算起來其實很划算。</p>
+<p>另外一段讓我特別警惕的是她們對文字規則的看法。我自己以前也蠻習慣把各種規範寫成 Skill 或塞進 <code>AGENTS.md</code>，總覺得多寫幾條又沒壞處。但 Lauren 點出一個大家常忽略的成本：</p>
+<p><img src="../../assets/blog/dont-build-a-software-factory/05-context-window-tax.jpg" alt="文字規則與 Skill 會在每次對話一開始就吃掉大量 Context Window" loading="lazy" /></p>
+<p>每一則 Skill 的說明，在每次對話開始時都會被塞進系統提示裡。如果專案裡積了一堆很久沒整理、很少用到的規則，對話才剛開，Context Window 就已經被吃掉 10%，每次都在默默燒 Token。更麻煩的是，想確認一則 Skill 到底有沒有用，得跑 Eval（讓一個 Agent 用它做事，另一個 Agent 照評分表打分），而且每換一次底層模型就得全部重跑一遍。</p>
+<p>反過來說，如果把同一條規則往上推成 Lint、型別檢查或 CI Gate，同事開 PR 時就算忘了載入哪個 Skill，CI 一樣會擋下來，不用再靠人眼守門。這點我聽完馬上想回去清一下自己手邊的規則檔，看看哪些其實該直接寫成 Lint 或測試。</p>
+<h2 id="縮短回饋迴圈，靠做一千次累積品味">縮短回饋迴圈，靠做一千次累積品味</h2>
+<p>第四個想法回到人身上。Matt 提到工程師開發體驗（DevEx）的三件事：心流、回饋迴圈、認知負荷。他把同樣的想法套到 Agent 上，給 Agent 跟自己一樣的工具，像是直接看 Log，讓它可以自己除錯，不用動不動停下來問人。</p>
+<p>他還講了一個蠻好笑的親身經歷。剛進公司時跟同事比賽做卡布奇諾，他直接買了一台 Breville Barista Express 回家，把練習的回饋迴圈縮短到每天都能做。想把一件事練好，關鍵在同樣的時間裡你能跑完幾輪。Lauren 接著拿騎腳踏車和大學課程來比：騎腳踏車一摔就馬上知道哪裡不對，幾天就學會；大學課程要等兩三個月後考試才發現自己根本沒懂。</p>
+<p><img src="../../assets/blog/dont-build-a-software-factory/06-feedback-loop-taste.jpg" alt="品味從哪裡來：犯很多錯、做一千次，以及 AI 時代拉開差距的關鍵" loading="lazy" /></p>
+<p>這也扯到一個大家最近很愛討論的問題：品味從哪裡來？聊天室有人說品味就是不犯錯，Lauren 倒覺得剛好相反。品味是犯過很多錯才累積出來的，想學會一件事，就把它做一千次。</p>
+<p>現在查資料幾乎不用花時間，Lauren 覺得真正會拉開差距的是兩件事：品味，還有你對詞彙的掌握。你下的 Prompt 其實受限於你能想像的東西。如果從來沒親手蓋過框架，不知道那些架構術語和名詞，連要怎麼精準描述需求都有困難，自然會輸給懂行話的人。這點也提醒了我，就算寫程式越來越靠 Agent，底層概念和領域詞彙還是不能放掉。</p>
+<h2 id="先別蓋工廠，別當-buy-hard">先別蓋工廠，別當 Buy-hard</h2>
+<p>最後一段講得很直接，也有點像在提醒所有容易對新工具上頭的工程師。</p>
+<p>Lauren 問大家身邊有沒有這種朋友：才剛開始學網球，人還沒打幾場，就先拎著 5,000 美元的球拍、每顆 50 美元的球和整套頂級裝備上場。他們迷的是裝備，卻沒花時間練好打球本身需要的技術。聊天室幫這類人取了個名字叫 Buy-hard，靠買裝備來變強的人。</p>
+<p>Matt 說得很實在，軟體工廠應該是改進產品的過程中順帶長出來的東西。還沒做出有人要用的東西就先蓋工廠，這座工廠其實什麼也生產不了。</p>
+<p>Lauren 的想法甚至更接地氣。早期階段，某種程度上「我自己就是工廠」：親自去找客戶要回饋，聽完回到電腦前跟 Agent 講，讓它去修、驗證再交付。雖然還沒全自動化，但這已經是一座在運作的產品工廠了。</p>
+<p><img src="../../assets/blog/dont-build-a-software-factory/06b-when-to-automate.jpg" alt="什麼時候才該自動化：產品有人用，回饋多到忙不過來，再自動化" loading="lazy" /></p>
+<p>至於什麼時候才該開始自動化？等產品真的有人用，而且回饋多到手動忙不過來的時候再說。在那之前，Lauren 建議直接把「Software Factory」這個詞靜音，專心顧好客戶跟產品就好。</p>
+<h2 id="看完之後的幾個念頭">看完之後的幾個念頭</h2>
+<p><img src="../../assets/blog/dont-build-a-software-factory/07-summary-map.jpg" alt="全篇總結：框架、迴圈、金字塔、回饋、產品五大核心圍繞可信迴圈" loading="lazy" /></p>
+<p>看完這支影片，我最大的收穫其實是心態上冷靜了一點。這陣子社群上每天都有各種全自動 Agent 產線的展示，看久了難免會焦慮，覺得自己是不是該趕快搭一套類似的東西。</p>
+<p>但回頭看 Lauren 和 Matt 拆解的順序，其實非常務實：先把團隊的工程標準收進框架和靜態檢查，少寫一點會吃 Context 又難維護的文字規則，把單一次人機協作的回饋迴圈磨順。等到產品真的跑起來、需求多到人手接不住，再把那個已經信得過的迴圈接上觸發器就好。</p>
+<p>下次團隊又想討論要不要蓋一座 Software Factory 的時候，我大概會先反問一句：我們現在這個迴圈，自己信得過嗎？</p>
+        </div>
+        <aside class="article-toc" aria-label="文章目錄">
+          <div class="toc-title">On this page</div>
+          <ul class="toc-list">
+            <li class="toc-item-h2"><a href="#工程師的槓桿正在往框架層移動">工程師的槓桿正在往框架層移動</a></li>
+            <li class="toc-item-h2"><a href="#工廠其實就是觸發器加上迴圈">工廠其實就是觸發器加上迴圈</a></li>
+            <li class="toc-item-h2"><a href="#poteto-金字塔：每糾正一次，就把檢查往上推">Poteto 金字塔：每糾正一次，就把檢查往上推</a></li>
+            <li class="toc-item-h2"><a href="#縮短回饋迴圈，靠做一千次累積品味">縮短回饋迴圈，靠做一千次累積品味</a></li>
+            <li class="toc-item-h2"><a href="#先別蓋工廠，別當-buy-hard">先別蓋工廠，別當 Buy-hard</a></li>
+            <li class="toc-item-h2"><a href="#看完之後的幾個念頭">看完之後的幾個念頭</a></li>
+          </ul>
+        </aside>
+      </div>
+      <nav class="article-nav" aria-label="上下篇文章">
+        <a href="../always-on-multi-agent-architecture/" class="article-nav-card prev">
+          <div class="article-nav-label">← 較新文章</div>
+          <div class="article-nav-title">打造 Always-on Multi-Agent 平台：從單一對話到可觀測的長駐系統</div>
+        </a>
+        <div></div>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Shou-Hao Zhao (Josuho) · Taipei, Taiwan</div>
+      <div>按 <span class="kbd">⌘K</span> 開啟快捷導覽 · <a href="../../rss.xml" style="color: var(--text-secondary);">RSS</a> · <a href="https://josuho.com" style="color: var(--text-secondary);">josuho.com</a></div>
+    </div>
+  </footer>
+
+  <div class="cmd-backdrop" id="cmd-backdrop" role="dialog" aria-modal="true" aria-label="快捷指令選單">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span class="mono" style="color: var(--text-muted);">›</span>
+        <input type="text" class="cmd-input" id="cmd-input" placeholder="輸入指令或章節名稱..." autocomplete="off" />
+        <span class="kbd">ESC</span>
+      </div>
+      <ul class="cmd-list" id="cmd-list"></ul>
+      <div class="cmd-footer">
+        <span>↑↓ 選擇 · Enter 執行</span>
+        <span>josuho.com</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../main.js"></script>
+</body>
+</html>
