@@ -1,0 +1,147 @@
+<svg viewBox="0 0 1190 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11100E" />
+      <stop offset="100%" stop-color="#0C0B0A" />
+    </linearGradient>
+    <linearGradient id="goldBox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#272013" />
+      <stop offset="100%" stop-color="#17130C" />
+    </linearGradient>
+    <linearGradient id="blueBox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#17232E" />
+      <stop offset="100%" stop-color="#101820" />
+    </linearGradient>
+    <linearGradient id="neutralBox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E1C19" />
+      <stop offset="100%" stop-color="#141311" />
+    </linearGradient>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="rgba(237,234,227,0.06)" />
+    </pattern>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1.5 1.5L8.5 5L1.5 8.5" fill="none" stroke="#D9B95C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1.5 1.5L8.5 5L1.5 8.5" fill="none" stroke="#85AEC8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1.5 1.5L8.5 5L1.5 8.5" fill="none" stroke="#ABA499" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1190" height="480" rx="14" fill="url(#bgGrad)" />
+  <rect width="1190" height="480" rx="14" fill="url(#dotGrid)" />
+
+  <!-- Top Header & Legend -->
+  <text x="34" y="34" fill="#D9B95C" font-size="11" font-weight="700" letter-spacing="1.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">HYBRID ENTERPRISE AI ARCHITECTURE · POLICY-BASED ROUTING</text>
+  <rect x="838" y="22" width="11" height="11" rx="3" fill="#D9B95C" />
+  <text x="856" y="31.5" fill="#CFC9BB" font-size="11" font-weight="600" font-family="Inter, 'Noto Sans TC', sans-serif">地端私有算力（On-Prem）</text>
+  <rect x="1008" y="22" width="11" height="11" rx="3" fill="#5B8FB0" />
+  <text x="1026" y="31.5" fill="#CFC9BB" font-size="11" font-weight="600" font-family="Inter, 'Noto Sans TC', sans-serif">雲端彈性 API（Cloud）</text>
+  <line x1="34" y1="48" x2="1156" y2="48" stroke="rgba(237,234,227,0.1)" stroke-width="1" />
+
+  <!-- COLUMN 1: Enterprise Workloads (x=34..274) -->
+  <rect x="34" y="70" width="240" height="314" rx="14" fill="rgba(255,255,255,0.02)" stroke="rgba(237,234,227,0.14)" stroke-dasharray="5 5" />
+  <text x="52" y="94" fill="#ABA499" font-size="10" font-weight="700" letter-spacing="1.2" font-family="ui-monospace, monospace">ENTERPRISE WORKLOADS</text>
+
+  <!-- Workload 1 -->
+  <rect x="52" y="110" width="204" height="54" rx="10" fill="url(#neutralBox)" stroke="rgba(217,185,92,0.4)" />
+  <text x="66" y="132" fill="#F2EFE9" font-size="12" font-weight="700" font-family="Inter, 'Noto Sans TC', sans-serif">機密文件與內部知識 RAG</text>
+  <text x="66" y="150" fill="#ABA499" font-size="10" font-family="Inter, 'Noto Sans TC', sans-serif">研發、法務、財務資料不出內網</text>
+
+  <!-- Workload 2 -->
+  <rect x="52" y="176" width="204" height="54" rx="10" fill="url(#neutralBox)" stroke="rgba(217,185,92,0.4)" />
+  <text x="66" y="198" fill="#F2EFE9" font-size="12" font-weight="700" font-family="Inter, 'Noto Sans TC', sans-serif">高頻客服、分類與摘要</text>
+  <text x="66" y="216" fill="#ABA499" font-size="10" font-family="Inter, 'Noto Sans TC', sans-serif">24/7 穩定大流量、對單價敏感</text>
+
+  <!-- Workload 3 -->
+  <rect x="52" y="242" width="204" height="54" rx="10" fill="url(#neutralBox)" stroke="rgba(133,174,200,0.4)" />
+  <text x="66" y="264" fill="#F2EFE9" font-size="12" font-weight="700" font-family="Inter, 'Noto Sans TC', sans-serif">複雜推理與跨系統 Agent</text>
+  <text x="66" y="282" fill="#ABA499" font-size="10" font-family="Inter, 'Noto Sans TC', sans-serif">需要旗艦模型與長上下文能力</text>
+
+  <!-- Workload 4 -->
+  <rect x="52" y="308" width="204" height="54" rx="10" fill="url(#neutralBox)" stroke="rgba(133,174,200,0.4)" />
+  <text x="66" y="330" fill="#F2EFE9" font-size="12" font-weight="700" font-family="Inter, 'Noto Sans TC', sans-serif">新場景 PoC 與尖峰溢流</text>
+  <text x="66" y="348" fill="#ABA499" font-size="10" font-family="Inter, 'Noto Sans TC', sans-serif">流量不確定、突發高併發請求</text>
+
+  <!-- Arrows: Workloads -> AI Gateway -->
+  <path d="M 274 227 H 336" stroke="#ABA499" stroke-width="2" marker-end="url(#arrGray)" />
+  <rect x="282" y="200" width="46" height="18" rx="4" fill="#0C0B0A" />
+  <text x="305" y="212" text-anchor="middle" fill="#CFC9BB" font-size="9.5" font-family="ui-monospace, monospace">HTTPS</text>
+
+  <!-- COLUMN 2: Enterprise AI Gateway (x=340..626) -->
+  <rect x="340" y="70" width="286" height="314" rx="14" fill="url(#neutralBox)" stroke="#D9B95C" stroke-width="1.6" />
+  <rect x="340" y="70" width="286" height="4" rx="2" fill="#D9B95C" />
+  <text x="360" y="98" fill="#E8D28F" font-size="10.5" font-weight="700" letter-spacing="1.2" font-family="ui-monospace, monospace">ENTERPRISE AI GATEWAY</text>
+  <text x="360" y="118" fill="#F2EFE9" font-size="14" font-weight="800" font-family="Inter, 'Noto Sans TC', sans-serif">統一治理與政策路由層</text>
+
+  <!-- Gateway Modules -->
+  <rect x="360" y="136" width="246" height="48" rx="8" fill="rgba(237,234,227,0.04)" stroke="rgba(237,234,227,0.12)" />
+  <text x="374" y="156" fill="#F2EFE9" font-size="11.5" font-weight="700" font-family="Inter, 'Noto Sans TC', sans-serif">1. 身分驗證與 PII 敏感資料偵測</text>
+  <text x="374" y="173" fill="#ABA499" font-size="10" font-family="Inter, 'Noto Sans TC', sans-serif">SSO / RBAC 權限控管、個資遮罩與合規攔截</text>
+
+  <rect x="360" y="194" width="246" height="48" rx="8" fill="rgba(237,234,227,0.04)" stroke="rgba(237,234,227,0.12)" />
+  <text x="374" y="214" fill="#F2EFE9" font-size="11.5" font-weight="700" font-family="Inter, 'Noto Sans TC', sans-serif">2. 語意快取與 Prompt Caching</text>
+  <text x="374" y="231" fill="#ABA499" font-size="10" font-family="Inter, 'Noto Sans TC', sans-serif">重複問題直接命中快取，省下 30%–80% 推論量</text>
+
+  <rect x="360" y="252" width="246" height="58" rx="8" fill="rgba(217,185,92,0.1)" stroke="rgba(217,185,92,0.4)" />
+  <text x="374" y="272" fill="#F4E8C8" font-size="11.5" font-weight="700" font-family="Inter, 'Noto Sans TC', sans-serif">3. 智慧分流器（Cost &amp; Policy Router）</text>
+  <text x="374" y="289" fill="#CFC9BB" font-size="10" font-family="Inter, 'Noto Sans TC', sans-serif">依機密等級、任務難度與即時排隊延遲</text>
+  <text x="374" y="303" fill="#CFC9BB" font-size="10" font-family="Inter, 'Noto Sans TC', sans-serif">自動決定送往地端叢集或溢流至雲端 API</text>
+
+  <rect x="360" y="320" width="246" height="46" rx="8" fill="rgba(237,234,227,0.04)" stroke="rgba(237,234,227,0.12)" />
+  <text x="374" y="340" fill="#F2EFE9" font-size="11.5" font-weight="700" font-family="Inter, 'Noto Sans TC', sans-serif">4. 部門配額與 FinOps 成本歸戶</text>
+  <text x="374" y="356" fill="#ABA499" font-size="10" font-family="Inter, 'Noto Sans TC', sans-serif">Token 預算上限、異常告警、模型降級備援</text>
+
+  <!-- Routing Arrows: Gateway -> On-Prem & Cloud -->
+  <!-- To On-Prem (Top Right) -->
+  <path d="M 626 200 H 684 V 144 H 746" stroke="#D9B95C" stroke-width="2.2" marker-end="url(#arrGold)" />
+  <rect x="636" y="130" width="100" height="28" rx="7" fill="#251E11" stroke="#C9A227" stroke-width="1.1" />
+  <text x="686" y="143" text-anchor="middle" fill="#F4E8C8" font-size="9.5" font-weight="700" font-family="Inter, 'Noto Sans TC', sans-serif">機密 / 高頻常態</text>
+  <text x="686" y="154" text-anchor="middle" fill="#D9B95C" font-size="8.5" font-family="ui-monospace, monospace">~65%–75% 流量</text>
+
+  <!-- To Cloud (Bottom Right) -->
+  <path d="M 626 276 H 684 V 312 H 746" stroke="#85AEC8" stroke-width="2.2" marker-end="url(#arrBlue)" />
+  <rect x="636" y="298" width="100" height="28" rx="7" fill="#17232E" stroke="#5B8FB0" stroke-width="1.1" />
+  <text x="686" y="311" text-anchor="middle" fill="#EEF4F8" font-size="9.5" font-weight="700" font-family="Inter, 'Noto Sans TC', sans-serif">複雜推理 / 溢流</text>
+  <text x="686" y="322" text-anchor="middle" fill="#85AEC8" font-size="8.5" font-family="ui-monospace, monospace">~25%–35% 流量</text>
+
+  <!-- COLUMN 3 TOP: On-Premise Cluster (x=752..1156, y=70..216) -->
+  <rect x="752" y="70" width="404" height="148" rx="14" fill="url(#goldBox)" stroke="#D9B95C" stroke-width="1.6" />
+  <text x="772" y="96" fill="#E8D28F" font-size="10.5" font-weight="700" letter-spacing="1.2" font-family="ui-monospace, monospace">ON-PREMISE / COLOCATION CLUSTER</text>
+  <text x="772" y="116" fill="#F2EFE9" font-size="14" font-weight="800" font-family="Inter, 'Noto Sans TC', sans-serif">地端私有推論叢集（高稼動率底座）</text>
+
+  <rect x="772" y="130" width="176" height="68" rx="8" fill="rgba(0,0,0,0.28)" stroke="rgba(217,185,92,0.3)" />
+  <text x="784" y="150" fill="#F4E8C8" font-size="11.5" font-weight="700" font-family="Inter, 'Noto Sans TC', sans-serif">推論引擎與開源模型</text>
+  <text x="784" y="167" fill="#CFC9BB" font-size="10" font-family="ui-monospace, monospace">vLLM / TensorRT-LLM</text>
+  <text x="784" y="184" fill="#ABA499" font-size="10" font-family="Inter, 'Noto Sans TC', sans-serif">Qwen / Llama / DeepSeek</text>
+
+  <rect x="960" y="130" width="176" height="68" rx="8" fill="rgba(0,0,0,0.28)" stroke="rgba(217,185,92,0.3)" />
+  <text x="972" y="150" fill="#F4E8C8" font-size="11.5" font-weight="700" font-family="Inter, 'Noto Sans TC', sans-serif">硬體節點配置</text>
+  <text x="972" y="167" fill="#CFC9BB" font-size="10" font-family="Inter, 'Noto Sans TC', sans-serif">入門：4–8x L40S（推論）</text>
+  <text x="972" y="184" fill="#ABA499" font-size="10" font-family="Inter, 'Noto Sans TC', sans-serif">進階：8x H100 / H200</text>
+
+  <!-- COLUMN 3 BOTTOM: Cloud Managed AI (x=752..1156, y=236..384) -->
+  <rect x="752" y="236" width="404" height="148" rx="14" fill="url(#blueBox)" stroke="#5B8FB0" stroke-width="1.6" />
+  <text x="772" y="262" fill="#85AEC8" font-size="10.5" font-weight="700" letter-spacing="1.2" font-family="ui-monospace, monospace">PUBLIC CLOUD · MANAGED API &amp; BURST GPU</text>
+  <text x="772" y="282" fill="#F2EFE9" font-size="14" font-weight="800" font-family="Inter, 'Noto Sans TC', sans-serif">雲端代管 API 與彈性算力（能力上限與緩衝）</text>
+
+  <rect x="772" y="296" width="176" height="68" rx="8" fill="rgba(0,0,0,0.28)" stroke="rgba(133,174,200,0.3)" />
+  <text x="784" y="316" fill="#D8E6EF" font-size="11.5" font-weight="700" font-family="Inter, 'Noto Sans TC', sans-serif">企業合規代管端點</text>
+  <text x="784" y="333" fill="#B3CDDE" font-size="10" font-family="Inter, 'Noto Sans TC', sans-serif">Azure OpenAI / Bedrock</text>
+  <text x="784" y="350" fill="#ABA499" font-size="10" font-family="Inter, 'Noto Sans TC', sans-serif">Vertex AI（Zero-Retention）</text>
+
+  <rect x="960" y="296" width="176" height="68" rx="8" fill="rgba(0,0,0,0.28)" stroke="rgba(133,174,200,0.3)" />
+  <text x="972" y="316" fill="#D8E6EF" font-size="11.5" font-weight="700" font-family="Inter, 'Noto Sans TC', sans-serif">計費與彈性策略</text>
+  <text x="972" y="333" fill="#B3CDDE" font-size="10" font-family="Inter, 'Noto Sans TC', sans-serif">Batch API（非即時 5 折）</text>
+  <text x="972" y="350" fill="#ABA499" font-size="10" font-family="Inter, 'Noto Sans TC', sans-serif">PTU 預留 / 尖峰隨選溢流</text>
+
+  <!-- BOTTOM BAR: Observability & Continuous FinOps -->
+  <rect x="34" y="404" width="1122" height="52" rx="10" fill="rgba(255,255,255,0.025)" stroke="rgba(237,234,227,0.12)" />
+  <text x="54" y="434" fill="#D9B95C" font-size="11" font-weight="700" letter-spacing="1.1" font-family="ui-monospace, monospace">FINOPS &amp; OBSERVABILITY</text>
+  <line x1="232" y1="418" x2="232" y2="442" stroke="rgba(237,234,227,0.15)" />
+  <text x="250" y="434" fill="#CFC9BB" font-size="11.5" font-family="Inter, 'Noto Sans TC', sans-serif">追蹤每百萬 Token 實際單價、地端 GPU 稼動率、延遲 P95 與品質評測（Eval）</text>
+  <text x="1136" y="434" text-anchor="end" fill="#85AEC8" font-size="11" font-weight="600" font-family="Inter, 'Noto Sans TC', sans-serif">每季依真實流量決定「上雲或落地」</text>
+</svg>

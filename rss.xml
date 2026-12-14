@@ -20,5 +20,12 @@
       <pubDate>Thu, 19 Nov 2026 16:00:00 GMT</pubDate>
       <description>分享把企業 AI 助手從單一問答機器人升級到 Multi-Agent 平台的實戰筆記：MoE 分層架構、AG-UI / A2A / MCP 協定設計、實測基準數據、雙速人工審批與設定化擴充。</description>
     </item>
+    <item>
+      <title>企業雲端與地端AI成本比較與選擇</title>
+      <link>https://josuho.com/blog/enterprise-cloud-vs-onprem-ai-cost/</link>
+      <guid>https://josuho.com/blog/enterprise-cloud-vs-onprem-ai-cost/</guid>
+      <pubDate>Thu, 15 Oct 2026 16:00:00 GMT</pubDate>
+      <description>從 3 年總持有成本（TCO）、GPU 稼動率分水嶺、隱藏的電力與維運支出，到資料主權與混合分流架構，拆解企業導入 AI 時在雲端 API、雲端專租 GPU 與地端自建之間的務實選擇。</description>
+    </item>
   </channel>
 </rss>
