@@ -7,13 +7,6 @@
     <description>Multi-Agent 平台、雲端架構、GitOps 與工程管理實戰筆記。</description>
     <language>zh-TW</language>
     <item>
-      <title>測試文章：驗證 pre-commit 增量編譯流程</title>
-      <link>https://josuho.com/blog/test-incremental-hook/</link>
-      <guid>https://josuho.com/blog/test-incremental-hook/</guid>
-      <pubDate>Mon, 14 Dec 2026 16:00:00 GMT</pubDate>
-      <description>這是一篇用來驗證 Git pre-commit hook 自動增量編譯並收進同一次 commit 的測試文章。</description>
-    </item>
-    <item>
       <title>打造 Always-on Multi-Agent 平台：從單一對話到可觀測的長駐系統</title>
       <link>https://josuho.com/blog/always-on-multi-agent-architecture/</link>
       <guid>https://josuho.com/blog/always-on-multi-agent-architecture/</guid>
