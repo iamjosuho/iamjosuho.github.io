@@ -325,4 +325,120 @@ document.addEventListener('DOMContentLoaded', () => {
     );
     headings.forEach((h) => observer.observe(h));
   }
+
+  // 11. Blog Article: Image Lightbox (Click to Zoom)
+  const proseImages = Array.from(document.querySelectorAll('.prose img'));
+  if (proseImages.length) {
+    const lightbox = document.createElement('div');
+    lightbox.className = 'img-lightbox';
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.setAttribute('aria-label', isZh ? '圖片放大檢視' : 'Image zoom viewer');
+    lightbox.innerHTML = `
+      <button type="button" class="img-lightbox-close" aria-label="${isZh ? '關閉' : 'Close'}">
+        <span>ESC</span>
+        <span aria-hidden="true">×</span>
+      </button>
+      <button type="button" class="img-lightbox-nav prev" aria-label="${isZh ? '上一張圖片' : 'Previous image'}">‹</button>
+      <figure class="img-lightbox-dialog">
+        <img class="img-lightbox-img" src="" alt="" />
+        <figcaption class="img-lightbox-bar">
+          <span class="img-lightbox-caption"></span>
+          <span class="img-lightbox-counter"></span>
+        </figcaption>
+      </figure>
+      <button type="button" class="img-lightbox-nav next" aria-label="${isZh ? '下一張圖片' : 'Next image'}">›</button>
+    `;
+    document.body.appendChild(lightbox);
+
+    const lbImg = lightbox.querySelector('.img-lightbox-img');
+    const lbCaption = lightbox.querySelector('.img-lightbox-caption');
+    const lbCounter = lightbox.querySelector('.img-lightbox-counter');
+    const lbClose = lightbox.querySelector('.img-lightbox-close');
+    const lbPrev = lightbox.querySelector('.img-lightbox-nav.prev');
+    const lbNext = lightbox.querySelector('.img-lightbox-nav.next');
+
+    let currentIdx = -1;
+    let lastTrigger = null;
+
+    const renderLightbox = (idx) => {
+      currentIdx = (idx + proseImages.length) % proseImages.length;
+      const target = proseImages[currentIdx];
+      const src = target.currentSrc || target.getAttribute('src') || '';
+      const alt = target.getAttribute('alt') || '';
+
+      lbImg.src = src;
+      lbImg.alt = alt;
+      lbImg.classList.toggle('is-svg', /\.svg(\?|#|$)/i.test(src));
+
+      lbCaption.textContent = alt;
+      lbCaption.style.display = alt ? '' : 'none';
+
+      const multi = proseImages.length > 1;
+      lbPrev.hidden = !multi;
+      lbNext.hidden = !multi;
+      lbCounter.textContent = multi ? `${currentIdx + 1} / ${proseImages.length}` : '';
+      lbCounter.style.display = multi ? '' : 'none';
+    };
+
+    const openLightbox = (idx, triggerEl) => {
+      lastTrigger = triggerEl || null;
+      renderLightbox(idx);
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lbClose.focus();
+    };
+
+    const closeLightbox = () => {
+      if (!lightbox.classList.contains('open')) return;
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    };
+
+    proseImages.forEach((img, idx) => {
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      const alt = img.getAttribute('alt');
+      img.setAttribute(
+        'aria-label',
+        isZh
+          ? (alt ? `放大檢視圖片：${alt}` : '放大檢視圖片')
+          : (alt ? `Zoom image: ${alt}` : 'Zoom image')
+      );
+      img.addEventListener('click', () => openLightbox(idx, img));
+      img.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(idx, img);
+        }
+      });
+    });
+
+    lbClose.addEventListener('click', closeLightbox);
+    lbImg.addEventListener('click', closeLightbox);
+    lbPrev.addEventListener('click', (e) => {
+      e.stopPropagation();
+      renderLightbox(currentIdx - 1);
+    });
+    lbNext.addEventListener('click', (e) => {
+      e.stopPropagation();
+      renderLightbox(currentIdx + 1);
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') {
+        closeLightbox();
+      } else if (e.key === 'ArrowLeft' && proseImages.length > 1) {
+        renderLightbox(currentIdx - 1);
+      } else if (e.key === 'ArrowRight' && proseImages.length > 1) {
+        renderLightbox(currentIdx + 1);
+      }
+    });
+  }
 });
