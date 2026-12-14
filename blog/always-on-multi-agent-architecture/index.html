@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>打造 Always-on Multi-Agent 平台：從單一對話到可觀測的長駐系統 | Shou-Hao Zhao (Josuho)</title>
+  <title>打造 Always-on Multi-Agent 平台：從單一對話到可觀測的企業級系統 | Shou-Hao Zhao (Josuho)</title>
   <link rel="canonical" href="https://josuho.com/blog/always-on-multi-agent-architecture/" />
   <link rel="alternate" type="application/rss+xml" title="Shou-Hao Zhao (Josuho) 技術筆記 RSS" href="https://josuho.com/rss.xml" />
-  <meta name="description" content="分享把 AI Agent 從一次性 Demo 推進到生產環境的實戰筆記：任務編排、狀態隔離、權限邊界與可觀測性設計。" />
+  <meta name="description" content="分享把企業 AI 助手從單一問答機器人升級到 Multi-Agent 平台的實戰筆記：MoE 分層架構、AG-UI / A2A / MCP 協定設計、實測基準數據、雙速人工審批與設定化擴充。" />
   <meta name="theme-color" content="#0C0B0A" />
 
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="打造 Always-on Multi-Agent 平台：從單一對話到可觀測的長駐系統 | Shou-Hao Zhao (Josuho)" />
-  <meta property="og:description" content="分享把 AI Agent 從一次性 Demo 推進到生產環境的實戰筆記：任務編排、狀態隔離、權限邊界與可觀測性設計。" />
+  <meta property="og:title" content="打造 Always-on Multi-Agent 平台：從單一對話到可觀測的企業級系統 | Shou-Hao Zhao (Josuho)" />
+  <meta property="og:description" content="分享把企業 AI 助手從單一問答機器人升級到 Multi-Agent 平台的實戰筆記：MoE 分層架構、AG-UI / A2A / MCP 協定設計、實測基準數據、雙速人工審批與設定化擴充。" />
   <meta property="og:url" content="https://josuho.com/blog/always-on-multi-agent-architecture/" />
   <meta property="og:image" content="https://josuho.com/og-preview.svg" />
   <meta property="og:locale" content="zh_TW" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="打造 Always-on Multi-Agent 平台：從單一對話到可觀測的長駐系統 | Shou-Hao Zhao (Josuho)" />
-  <meta name="twitter:description" content="分享把 AI Agent 從一次性 Demo 推進到生產環境的實戰筆記：任務編排、狀態隔離、權限邊界與可觀測性設計。" />
+  <meta name="twitter:title" content="打造 Always-on Multi-Agent 平台：從單一對話到可觀測的企業級系統 | Shou-Hao Zhao (Josuho)" />
+  <meta name="twitter:description" content="分享把企業 AI 助手從單一問答機器人升級到 Multi-Agent 平台的實戰筆記：MoE 分層架構、AG-UI / A2A / MCP 協定設計、實測基準數據、雙速人工審批與設定化擴充。" />
   <meta name="twitter:image" content="https://josuho.com/og-preview.svg" />
 
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
@@ -87,49 +87,71 @@
         <div class="article-meta">
           <time datetime="2026-12-14">2026-12-14</time>
           <span>·</span>
-          <span>約 2 分鐘閱讀</span>
+          <span>約 8 分鐘閱讀</span>
           <span>·</span>
           <span>Shou-Hao Zhao (Josuho)</span>
         </div>
-        <h1 class="article-title">打造 Always-on Multi-Agent 平台：從單一對話到可觀測的長駐系統</h1>
-        <p class="article-desc">分享把 AI Agent 從一次性 Demo 推進到生產環境的實戰筆記：任務編排、狀態隔離、權限邊界與可觀測性設計。</p>
+        <h1 class="article-title">打造 Always-on Multi-Agent 平台：從單一對話到可觀測的企業級系統</h1>
+        <p class="article-desc">分享把企業 AI 助手從單一問答機器人升級到 Multi-Agent 平台的實戰筆記：MoE 分層架構、AG-UI / A2A / MCP 協定設計、實測基準數據、雙速人工審批與設定化擴充。</p>
         <div class="post-tags"><span class="post-tag">Multi-Agent</span><span class="post-tag">Architecture</span><span class="post-tag">AI Engineering</span></div>
       </header>
 
       <div class="article-grid">
         <div class="prose">
-<h2 id="為什麼需要-always-on-架構？">為什麼需要 Always-on 架構？</h2>
-<p>多數團隊剛開始導入 AI Agent 時，都是從「人觸發一次、模型回一次」的同步對話開始。這種模式在原型階段很快，但一旦要處理<strong>跨系統排程、長耗時非同步任務、或是多角色協作</strong>，很快就會撞上三個瓶頸：</p>
-<ol><li><strong>狀態遺失</strong>：對話視窗關掉，脈絡就斷了。</li><li><strong>缺乏邊界</strong>：所有工具權限混在同一組 Prompt，難以控管風險。</li><li><strong>不可觀測</strong>：失敗時只看到一段模糊的錯誤，無法重現哪一步出了問題。</li></ol>
-<blockquote><p>Always-on Multi-Agent 的核心不是讓模型「一直跑」，而是把 Agent 當成<strong>可排程、可恢復、可稽核的分散式 Worker</strong> 來設計。</p></blockquote>
-<h2 id="核心分層設計">核心分層設計</h2>
-<p>在實務上，我習慣把平台拆成四個職責清楚的層次：</p>
-<div class="table-wrap"><table><thead><tr><th>層級</th><th>職責</th><th>關鍵設計</th></tr></thead><tbody><tr><td>Gateway / Router</td><td>接收 Webhook、排程或使用者指令</td><td>統一驗簽、限流與事件去重</td></tr><tr><td>Orchestrator</td><td>拆解目標、指派子任務、彙整結果</td><td>狀態機持久化（可斷點續跑）</td></tr><tr><td>Specialized Agents</td><td>各自只擁有最小必要工具集合</td><td>唯讀與寫入權限明確分離</td></tr><tr><td>Observability</td><td>記錄每次 Tool Call、Token 與延遲</td><td>Trace ID 貫穿整個任務鏈</td></tr></tbody></table></div>
-<h2 id="最小可行的任務合約">最小可行的任務合約</h2>
-<p>跨 Agent 協作最怕「用自然語言互傳模糊需求」。在進入下一階段前，先定義一份結構化的 Task Envelope，能大幅降低幻覺與重工：</p>
-<div class="code-block"><div class="code-block-head"><span>json</span><button type="button" class="code-copy-btn">複製</button></div><pre><code class="language-json">{
-  &quot;task_id&quot;: &quot;tsk_20261214_001&quot;,
-  &quot;owner_role&quot;: &quot;code-reviewer&quot;,
-  &quot;scope&quot;: [&quot;services/billing/**&quot;],
-  &quot;constraints&quot;: {
-    &quot;max_tool_calls&quot;: 12,
-    &quot;allow_write&quot;: false
-  },
-  &quot;done_criteria&quot;: &quot;輸出結構化風險清單與對應檔案行號&quot;
-}</code></pre></div>
-<h3 id="權限與熔斷機制">權限與熔斷機制</h3>
-<ul><li><strong>預設最小權限</strong>：研究型 Agent 只開讀取與檢索工具，不給寫入或部署權限。</li><li><strong>步數與成本上限</strong>：每個子任務都設定明確的 <code>max_tool_calls</code> 與逾時時間，避免無限重試燒光配額。</li><li><strong>人類確認點（Human-in-the-loop）</strong>：凡涉及外部發信、金流或生產變更，一律先產出 Diff 或摘要等待核准。</li></ul>
-<h2 id="結語">結語</h2>
-<p>這篇是技術部落格的第一篇範本文章，你可以直接修改 <code>posts/always-on-multi-agent-architecture.md</code> 或新增其他 <code>.md</code> 檔。之後只要執行 <code>git commit</code>，<code>pre-commit</code> hook 就會自動增量編譯有改動的文章並一併收進同一次 commit。</p>
+<p>多數企業導入 AI 助手的第一步，都是做一個接上內部知識庫的問答機器人。這種單一對話式的 Bot 在查名詞、找文件、幫新人快速上手時確實很好用，但一旦團隊開始期待它「不只回答問題，還能真的幫忙把事情做完」，原本的架構很快就會撞上三個瓶頸。</p>
+<p>第一個瓶頸是問答停在建議層，沒辦法真正執行。我們實際分析過企業內部 CRM（例如 Dynamics 365 這類系統）將近 480 筆 L1 支援工單，發現超過 64% 其實是資料異動，而不是單純的知識問答，像是把客戶移轉給新的業務窗口、調整權限、設定請假代理人、重開誤關的商機或更新預估結案日；其中更有 44% 涉及 Excel 或批次修改。光靠 FAQ 與知識檢索只能解掉一小部分，使用者問完之後還是得自己填單、等人處理。</p>
+<p>第二個瓶頸是單一 Bot 的工具過載。當我們把文件、郵件、行事曆、CRM、工單、HR 與報表工具全都掛在同一個代理底下，冷啟動時間與 Token 成本一路往上疊，路由準確率反而開始下滑。久而久之，各部門會想自己另外做一個專屬 Bot，最後演變成工具碎片化與重複造輪子。</p>
+<p>第三個瓶頸是過度耦合在既有的 Low-code 對話框架上。初期用現成平台（例如 Dify）跑原型很快，但當你需要掌控對話狀態、串接企業身分驗證、做跨天等待的主管簽核與完整稽核紀錄時，就會發現控制權不在自己手上，長期維運與授權成本也難以收斂。</p>
+<p>為了處理這三個問題，我們決定不推翻原本好用的知識問答體驗，而是獨立建一座脫離外部對話框架的 2.0 平台核心，把所有對話控制權收回來，再往上疊加專職的領域代理。</p>
+<h2 id="用-mixture-of-experts-思維拆分平台與專家">用 Mixture of Experts 思維拆分平台與專家</h2>
+<p>設計 2.0 架構時，我們借鏡了 Mixture of Experts（MoE）的想法：讓原本的通用問答 Bot 繼續專注在廣泛知識查詢，把需要深厚領域知識與系統操作權限的任務，拆給各自獨立的專家代理（例如 CRM 專家，以及後續規劃的 IT、HR 專家）。</p>
+<p>整個平台分成五個職責清楚的層次：</p>
+<div class="table-wrap"><table><thead><tr><th>層級</th><th>核心元件</th><th>職責與設計重點</th></tr></thead><tbody><tr><td>Experience Layer</td><td>Next.js Portal、企業入口嵌入、WebSocket Gateway</td><td>統一對話介面、專案脈絡與串流回應，讓使用者透過自然語言意圖直接觸發後端系統</td></tr><tr><td>Platform Core</td><td>Mastra Orchestrator、Entra ID、AI Guard、PostgreSQL</td><td>平台大腦與單一資料寫入者（Single Writer），掌控對話歷史、知識庫白名單、加密 OAuth 憑證與稽核日誌</td></tr><tr><td>Protocol Bus</td><td>AG-UI 1.0、A2A 1.0、MCP（HTTP / SSE / WS / JSON-RPC）</td><td>把平台核心與各領域代理、工具伺服器徹底解耦</td></tr><tr><td>Domain Experts</td><td>通用問答 Bot（LangGraph）、CRM 專家（Mastra）等</td><td>各自只擁有最小必要的工具與知識庫，不互相干擾</td></tr><tr><td>Observability &amp; Infra</td><td>Langfuse、Log Analytics、AI-Judge、EKS / Terraform / ArgoCD</td><td>集中追蹤 Trace、執行 Golden Q&amp;A 回歸測試，並透過 GitOps 管理部署與密鑰</td></tr></tbody></table></div>
+<p>這套分層裡有兩個我們特別堅持的原則。第一是 PostgreSQL 單一寫入者（Single Writer）：不管底下掛了多少專家代理，所有對話紀錄、工具呼叫與稽核事件一律由平台核心統一寫入，避免多服務各自維護狀態造成資料分裂。第二是把「體驗入口」與「專家實作」完全拆開，專家團隊不需要懂前端，也不用自己重做登入、對話紀錄與安全護欄。</p>
+<h2 id="標準化協定與四種多代理協作模式">標準化協定與四種多代理協作模式</h2>
+<p>在實作多代理協作時，我們刻意把協定分成兩層來看：底層是傳輸方式（HTTP、SSE、WebSocket、JSON-RPC 2.0），上層則是 Agent 與工具的標準協定（<code>AG-UI 1.0</code>、<code>A2A 1.0</code> 與 <code>MCP</code>）。</p>
+<p>實際跑在平台上的互動共有四種模式，對應不同的使用情境：</p>
+<div class="table-wrap"><table><thead><tr><th>協作模式</th><th>觸發方式</th><th>使用協定</th><th>適用情境與設計考量</th></tr></thead><tbody><tr><td>Direct Mention</td><td>使用者直接點名 <code>@expert</code></td><td>AG-UI 1.0 SSE (<code>POST /v2/runs</code>)</td><td>使用者已明確知道要找哪位專家，跳過意圖路由，延遲最低</td></tr><tr><td>Orchestrator Handoff</td><td>中央編排器觸發 <code>handoff_&lt;name&gt;</code></td><td>AG-UI 1.0 SSE（保留對話歷史）</td><td>使用者用自然語言提問，由核心判斷後將完整脈絡交接給對應專家</td></tr><tr><td>General Delegation</td><td>核心觸發通用委派</td><td>AG-UI 1.0 SSE</td><td>一般企業知識問答交給通用 Bot（如 LangGraph），與高權限操作隔離</td></tr><tr><td>Remote A2A &amp; MCP</td><td><code>delegate_&lt;name&gt;</code> / <code>AGENT_ALLOWED_TOOLS</code></td><td>A2A 1.0 / MCP Streamable HTTP</td><td>預留跨系統遠端代理協作介面，工具與知識庫則統一透過 MCP 搭配白名單控管</td></tr></tbody></table></div>
+<p>把 Handoff 走 <code>AG-UI 1.0</code> 並保留歷史脈絡，對使用者體驗差很多。使用者不需要離開原本的對話串，也不必重新解釋背景，對話就在同一個 thread 裡從一般問答自然切換到專家執行。</p>
+<h2 id="實測數據：拆分專家後的真實差距">實測數據：拆分專家後的真實差距</h2>
+<p>架構改完不能只靠感覺。我們整理了 53 題真實的 CRM 領域 Golden Q&amp;A，分別在 1.0 舊版單一 Bot、2.0 自動路由、以及 2.0 直接點名專職專家三種模式下各跑一輪（總計 159 次執行，全數零錯誤），得到的基準數據相當直觀：</p>
+<div class="table-wrap"><table><thead><tr><th>指標（n = 53 題）</th><th>1.0 單一 Bot</th><th>2.0 自動路由</th><th>2.0 直接指定專家</th><th>改善幅度</th></tr></thead><tbody><tr><td>平均完整回應時間</td><td>12.2 秒</td><td>8.2 秒</td><td>6.8 秒</td><td>縮短 44.3%（1.79 倍快）</td></tr><tr><td>53 題累計 Trace 成本</td><td>$0.3323</td><td>$0.0569</td><td>$0.0578</td><td>降低 82.9%</td></tr><tr><td>領域知識庫命中率</td><td>94.3% (50/53)</td><td>98.1% (52/53)</td><td>100% (53/53)</td><td>+5.7 個百分點</td></tr></tbody></table></div>
+<p>這組數字驗證了最初的假設：把工具數量與知識範圍收斂到專職專家身上後，速度、成本與檢索準確度會同時變好，不用在三者之間硬做取捨。</p>
+<h2 id="企業級治理：權限邊界與雙速人工審批">企業級治理：權限邊界與雙速人工審批</h2>
+<p>當 Agent 開始能幫人改資料、送單據，安全性就不能只靠 Prompt 叮嚀，必須寫進平台架構裡。我們把治理機制拆成三塊來做。</p>
+<p>首先是權限邊界。外部系統連線一律使用加密儲存的 per-user OAuth 憑證，並落實最小必要權限。專家代理只會拿到被明確授權的 Connector 與白名單工具（<code>AGENT_ALLOWED_TOOLS</code>），確保 Agent 永遠只能看到、操作使用者自己本來就有權限碰觸的資料。</p>
+<p>再來是雙速 Human-in-the-Loop（HITL）審批機制。實務上不是所有動作都能用同一種方式確認，我們設計了兩種節奏：</p>
+<ol><li><strong>對話內即時確認（快車道）</strong>：針對需要本人確認的操作，Agent 執行到設定好的寫入動作前會暫停，在聊天室直接彈出確認卡片，使用者核對參數後按一下確認才繼續。</li><li><strong>串接企業外部審批系統（慢車道）</strong>：遇到需要主管簽核的申請（像是請假代理設定或權限異動），專家會透過 MCP 與事件觸發在企業審批系統開立簽核單並通知主管。這類簽核可能等上好幾天，因此不能卡住原本的對話串，而是等外部狀態變更後再非同步續跑。</li></ol>
+<p>最後是集中稽核與漸進式護欄。每次對話、工具呼叫與審批狀態都進到中心稽核紀錄，並搭配 AI Guard 做輸入輸出檢查（在 Staging 階段先開觀測模式收集誤報，進入 Production 前切為強制攔截），加上定期跑的 Golden Dataset 與自動評分管線，確保換模型或改 Prompt 時品質不會無聲退化。</p>
+<h2 id="設定化擴充：三步驟上架新專家">設定化擴充：三步驟上架新專家</h2>
+<p>平台如果只有核心團隊能維護，很快就會變成新的瓶頸。我們把新增一個領域專家的流程收斂成「Config-Only Onboarding」，分成三個步驟：</p>
+<ol><li><strong>Build</strong>：領域團隊依照介面規範實作代理端點（<code>POST /v2/runs</code> 與 Agent Card）及對應的 MCP Server。</li><li><strong>Register</strong>：在 Helm 設定檔加上一段宣告式設定、工具白名單與 AWS Secrets Manager 密鑰參照，不需要改動平台核心程式碼。</li><li><strong>Verify</strong>：跑過標準合約測試（Contract Fixtures）、掛上 Langfuse Trace Tag，最後由 ArgoCD GitOps 自動同步上線。</li></ol>
+<p>一份去識別化的專家註冊設定大概長這樣：</p>
+<div class="code-block"><div class="code-block-head"><span>yaml</span><button type="button" class="code-copy-btn">複製</button></div><pre><code class="language-yaml">experts:
+  example-domain:
+    baseUrl: http://example-agent.example-ns.svc.cluster.local:8000
+    label: Example Expert
+    avatarColor: &quot;#D71920&quot;
+    sensitive: true
+    connectors: [core]
+    handoff:
+      description: Handle domain-specific inquiries and guided support directly.</code></pre></div>
+<h2 id="推進到生產環境時的幾個務實取捨">推進到生產環境時的幾個務實取捨</h2>
+<p>從原型一路做到 Staging 準備上線，過程中也踩過不少現實的坑，這裡記下幾個我覺得最值得提前想清楚的地方。</p>
+<p>第一是細粒度審批的邊界。如果每個底層子工具都要求人工確認，使用者點確認點到煩，反而不想用；實務上比較好的做法是把需要把關的動作收斂成明確的提案工具（例如 <code>propose_approval_request</code>），只在關鍵寫入點停下來。</p>
+<p>第二是外部系統的身分對應。有些企業內部系統初期只能發放環境共用的 Service Token，這會導致外部系統看到的單據建立者是服務帳號而不是真實員工，因此在設計稽核與審批 payload 時，一定要把發起人的身分資訊顯式帶進去。</p>
+<p>第三是上線節奏。與其一次把所有部門的功能都搬上來，我們選擇先從痛點最明確、資料最完整的單一領域（例如先挑出佔比近 19% 的三個高頻自助流程）切入，把 Staging 的回歸測試、觀測追蹤與安全護欄全部跑穩，再依序擴展到其他部門並逐步讓舊流程退場。</p>
+<p>回過頭看，打造 Always-on Multi-Agent 平台最花心力的地方，其實很少是模型本身，而是怎麼把對話控制權、權限邊界、非同步審批與可觀測性，紮實地做進每天都能穩定交付的工程基礎設施裡。</p>
         </div>
         <aside class="article-toc" aria-label="文章目錄">
           <div class="toc-title">On this page</div>
           <ul class="toc-list">
-            <li class="toc-item-h2"><a href="#為什麼需要-always-on-架構？">為什麼需要 Always-on 架構？</a></li>
-            <li class="toc-item-h2"><a href="#核心分層設計">核心分層設計</a></li>
-            <li class="toc-item-h2"><a href="#最小可行的任務合約">最小可行的任務合約</a></li>
-            <li class="toc-item-h3"><a href="#權限與熔斷機制">權限與熔斷機制</a></li>
-            <li class="toc-item-h2"><a href="#結語">結語</a></li>
+            <li class="toc-item-h2"><a href="#用-mixture-of-experts-思維拆分平台與專家">用 Mixture of Experts 思維拆分平台與專家</a></li>
+            <li class="toc-item-h2"><a href="#標準化協定與四種多代理協作模式">標準化協定與四種多代理協作模式</a></li>
+            <li class="toc-item-h2"><a href="#實測數據：拆分專家後的真實差距">實測數據：拆分專家後的真實差距</a></li>
+            <li class="toc-item-h2"><a href="#企業級治理：權限邊界與雙速人工審批">企業級治理：權限邊界與雙速人工審批</a></li>
+            <li class="toc-item-h2"><a href="#設定化擴充：三步驟上架新專家">設定化擴充：三步驟上架新專家</a></li>
+            <li class="toc-item-h2"><a href="#推進到生產環境時的幾個務實取捨">推進到生產環境時的幾個務實取捨</a></li>
           </ul>
         </aside>
       </div>
