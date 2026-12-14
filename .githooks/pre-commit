@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+
+# Ensure Node.js is discoverable even from GUI git clients on macOS
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+STAGED=$(git diff --cached --name-only)
+
+if printf '%s\n' "$STAGED" | grep -Eq '^(posts/|scripts/build-blog\.mjs$)' || [ ! -f blog/index.html ]; then
+  if ! command -v node >/dev/null 2>&1; then
+    echo "[pre-commit] Error: node is required to build blog posts." >&2
+    exit 1
+  fi
+
+  echo "[pre-commit] Detected blog changes, running incremental build..."
+  node scripts/build-blog.mjs
+  git add -A blog rss.xml sitemap.xml
+fi

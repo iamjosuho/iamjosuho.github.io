@@ -112,9 +112,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const cmdInput = document.getElementById('cmd-input');
   const cmdList = document.getElementById('cmd-list');
   const cmdTrigger = document.getElementById('cmd-trigger');
+  const rootPrefix = document.body.dataset.root || '';
+  const homePage = isZh ? `${rootPrefix}index.html` : `${rootPrefix}en.html`;
 
   const commands = isZh
     ? [
+        { label: '前往：技術筆記 (Tech Blog)', hint: 'Blog', action: () => { window.location.href = `${rootPrefix}blog/`; } },
         { label: '前往：Always-on Multi-Agent Platform', hint: 'Featured', action: () => scrollToId('platform') },
         { label: '前往：代表系統與專案', hint: 'Systems', action: () => scrollToId('systems') },
         { label: '前往：工作經歷', hint: 'Experience', action: () => scrollToId('experience') },
@@ -122,11 +125,12 @@ document.addEventListener('DOMContentLoaded', () => {
         { label: '前往：聯絡方式', hint: 'Contact', action: () => scrollToId('contact') },
         { label: '複製 Email (josuho.tw@gmail.com)', hint: 'Copy', action: copyEmail },
         { label: '切換深色 / 淺色主題', hint: 'Theme', action: toggleTheme },
-        { label: '切換至 English 版本', hint: 'EN', action: () => { window.location.href = 'en.html'; } },
+        { label: '切換至 English 版本', hint: 'EN', action: () => { window.location.href = `${rootPrefix}en.html`; } },
         { label: '開啟 GitHub', hint: '↗', action: () => window.open('https://github.com/iamjosuho', '_blank') },
         { label: '開啟 LinkedIn', hint: '↗', action: () => window.open('https://www.linkedin.com/in/shou-hao-zhao-a4987b111', '_blank') },
       ]
     : [
+        { label: 'Go to Tech Blog (繁中)', hint: 'Blog', action: () => { window.location.href = `${rootPrefix}blog/`; } },
         { label: 'Go to Always-on Multi-Agent Platform', hint: 'Featured', action: () => scrollToId('platform') },
         { label: 'Go to Selected Systems', hint: 'Systems', action: () => scrollToId('systems') },
         { label: 'Go to Experience', hint: 'Experience', action: () => scrollToId('experience') },
@@ -134,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { label: 'Go to Contact', hint: 'Contact', action: () => scrollToId('contact') },
         { label: 'Copy Email (josuho.tw@gmail.com)', hint: 'Copy', action: copyEmail },
         { label: 'Toggle Dark / Light Theme', hint: 'Theme', action: toggleTheme },
-        { label: 'Switch to 繁體中文', hint: 'ZH', action: () => { window.location.href = 'index.html'; } },
+        { label: 'Switch to 繁體中文', hint: 'ZH', action: () => { window.location.href = `${rootPrefix}index.html`; } },
         { label: 'Open GitHub', hint: '↗', action: () => window.open('https://github.com/iamjosuho', '_blank') },
         { label: 'Open LinkedIn', hint: '↗', action: () => window.open('https://www.linkedin.com/in/shou-hao-zhao-a4987b111', '_blank') },
       ];
@@ -144,7 +148,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function scrollToId(id) {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      window.location.href = `${homePage}#${id}`;
+    }
   }
 
   function renderCommands() {
@@ -237,4 +245,84 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   });
+
+  // 8. Blog Index: Tag Filter & Instant Search
+  const tagFilters = document.getElementById('blog-tag-filters');
+  const blogSearch = document.getElementById('blog-search-input');
+  const postCards = Array.from(document.querySelectorAll('.post-card[data-tags]'));
+  const blogEmpty = document.getElementById('blog-empty');
+
+  if (postCards.length) {
+    let activeTag = 'all';
+    const applyBlogFilter = () => {
+      const q = (blogSearch ? blogSearch.value : '').trim().toLowerCase();
+      let visibleCount = 0;
+      postCards.forEach((card) => {
+        const tags = (card.dataset.tags || '').toLowerCase().split(',').filter(Boolean);
+        const searchBlob = (card.dataset.search || '').toLowerCase();
+        const tagMatch = activeTag === 'all' || tags.includes(activeTag);
+        const queryMatch = !q || searchBlob.includes(q);
+        const show = tagMatch && queryMatch;
+        card.style.display = show ? '' : 'none';
+        if (show) visibleCount += 1;
+      });
+      if (blogEmpty) blogEmpty.style.display = visibleCount === 0 ? '' : 'none';
+    };
+
+    if (tagFilters) {
+      tagFilters.addEventListener('click', (e) => {
+        const btn = e.target.closest('.tag-pill');
+        if (!btn) return;
+        activeTag = (btn.dataset.tag || 'all').toLowerCase();
+        tagFilters.querySelectorAll('.tag-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyBlogFilter();
+      });
+    }
+
+    if (blogSearch) {
+      blogSearch.addEventListener('input', applyBlogFilter);
+    }
+  }
+
+  // 9. Blog Article: Copy Code Block
+  document.querySelectorAll('.code-copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const block = btn.closest('.code-block');
+      const code = block ? block.querySelector('pre code') : null;
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code.textContent || '');
+        const prev = btn.textContent;
+        btn.textContent = isZh ? '已複製' : 'Copied';
+        showToast(isZh ? '已複製程式碼' : 'Code copied');
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      } catch {
+        showToast(isZh ? '複製失敗' : 'Copy failed');
+      }
+    });
+  });
+
+  // 10. Blog Article: Sticky TOC Active Heading
+  const tocLinks = Array.from(document.querySelectorAll('.toc-list a[href^="#"]'));
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    const headings = tocLinks
+      .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            tocLinks.forEach((a) => {
+              a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      },
+      { rootMargin: '-80px 0px -70% 0px', threshold: 0 }
+    );
+    headings.forEach((h) => observer.observe(h));
+  }
 });
