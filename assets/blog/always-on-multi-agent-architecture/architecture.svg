@@ -1,0 +1,198 @@
+<svg viewBox="0 0 1190 458" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11100E" />
+      <stop offset="100%" stop-color="#0C0B0A" />
+    </linearGradient>
+    <linearGradient id="ownGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#272013" />
+      <stop offset="100%" stop-color="#18140D" />
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2B2314" />
+      <stop offset="100%" stop-color="#17140E" />
+    </linearGradient>
+    <linearGradient id="sharedGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#17232E" />
+      <stop offset="100%" stop-color="#111921" />
+    </linearGradient>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="rgba(237,234,227,0.065)" />
+    </pattern>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1.5 1.5L8.5 5L1.5 8.5" fill="none" stroke="#D9B95C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arrWater" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1.5 1.5L8.5 5L1.5 8.5" fill="none" stroke="#85AEC8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1190" height="458" rx="14" fill="url(#bgGrad)" />
+  <rect width="1190" height="458" rx="14" fill="url(#dotGrid)" />
+
+  <!-- Top Header & Legend -->
+  <text x="34" y="34" fill="#D9B95C" font-size="11" font-weight="700" letter-spacing="1.6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">ALWAYS-ON MULTI-AGENT PLATFORM · LAYERED ARCHITECTURE</text>
+  <rect x="860" y="22" width="11" height="11" rx="3" fill="#D9B95C" />
+  <text x="878" y="31.5" fill="#CFC9BB" font-size="11" font-weight="600" font-family="Inter, -apple-system, sans-serif">Owned Platform Core</text>
+  <rect x="1022" y="22" width="11" height="11" rx="3" fill="#5B8FB0" />
+  <text x="1040" y="31.5" fill="#CFC9BB" font-size="11" font-weight="600" font-family="Inter, -apple-system, sans-serif">Shared / Observability</text>
+  <line x1="34" y1="46" x2="1156" y2="46" stroke="rgba(237,234,227,0.1)" stroke-width="1" />
+
+  <g transform="translate(0, 48)">
+    <!-- Observability Frame -->
+    <rect x="936" y="72" width="230" height="316" rx="16" fill="rgba(255,255,255,0.02)" stroke="rgba(133,174,200,0.22)" stroke-dasharray="5 5" />
+    <text x="954" y="95" fill="#85AEC8" font-size="10" font-weight="700" letter-spacing="1.3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">OBSERVABILITY &amp; EVAL</text>
+
+    <!-- Client & Approval UI Frame -->
+    <rect x="44" y="104" width="268" height="266" rx="16" fill="rgba(255,255,255,0.02)" stroke="rgba(237,234,227,0.14)" stroke-dasharray="5 5" />
+    <text x="62" y="128" fill="#ABA499" font-size="10" font-weight="700" letter-spacing="1.3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">CLIENT &amp; APPROVAL UI</text>
+
+    <!-- Protocol Bus Band -->
+    <rect x="372" y="218" width="516" height="40" rx="10" fill="rgba(217,185,92,0.08)" stroke="rgba(217,185,92,0.35)" stroke-dasharray="4 4" />
+    <text x="388" y="242" fill="#E8D28F" font-size="9.5" font-weight="700" letter-spacing="1.2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">PROTOCOL BUS</text>
+    <text x="872" y="242" text-anchor="end" fill="#CFC9BB" font-size="9.5" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">HTTP · SSE · WebSocket · JSON-RPC</text>
+
+    <!-- Edge 1: User -> Chat UI -->
+    <path d="M238 56V152" stroke="#D9B95C" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrGold)" />
+    <circle cx="238" cy="70" r="9" fill="#C9A227" />
+    <text x="238" y="73.5" text-anchor="middle" fill="#0C0B0A" font-size="9.5" font-weight="800" font-family="Inter, sans-serif">1</text>
+    <text x="253" y="73.5" fill="#F2EFE9" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">Access</text>
+
+    <!-- Edge 6: Manager -> Approval Center -->
+    <path d="M118 56V152" stroke="#D9B95C" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrGold)" />
+    <circle cx="118" cy="70" r="9" fill="#C9A227" />
+    <text x="118" y="73.5" text-anchor="middle" fill="#0C0B0A" font-size="9.5" font-weight="800" font-family="Inter, sans-serif">6</text>
+    <text x="133" y="73.5" fill="#F2EFE9" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">Approve</text>
+
+    <!-- Edge 5: Approval Center -> Manager Notify -->
+    <path d="M44 260H18V36H78" stroke="#85AEC8" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrWater)" />
+    <circle cx="18" cy="146" r="9.5" fill="#C9A227" />
+    <text x="18" y="150" text-anchor="middle" fill="#0C0B0A" font-size="10" font-weight="800" font-family="Inter, sans-serif">5</text>
+    <rect x="2" y="160" width="38" height="15" rx="3" fill="#0C0B0A" />
+    <text x="21" y="171" text-anchor="middle" fill="#CFC9BB" font-size="9" font-family="Inter, sans-serif">Notify</text>
+
+    <!-- Edge 4: Approval Center <-> CRM Expert -->
+    <path d="M138 152V91H620V104" stroke="#D9B95C" stroke-width="1.7" marker-start="url(#arrGold)" marker-end="url(#arrGold)" />
+    <rect x="326" y="80" width="232" height="22" rx="11" fill="#1F190E" stroke="#C9A227" stroke-width="1.2" />
+    <circle cx="340" cy="91" r="8" fill="#C9A227" />
+    <text x="340" y="94.5" text-anchor="middle" fill="#0C0B0A" font-size="9.5" font-weight="800" font-family="Inter, sans-serif">4</text>
+    <text x="451" y="94.5" text-anchor="middle" fill="#F4E8C8" font-size="9.5" font-weight="700" font-family="Inter, sans-serif">CRUD / Event Trigger / MCP</text>
+
+    <!-- Edge 2: Chat UI <-> Platform Core -->
+    <path d="M238 310V342H370" stroke="#D9B95C" stroke-width="2" marker-start="url(#arrGold)" marker-end="url(#arrGold)" />
+    <rect x="228" y="331" width="136" height="22" rx="11" fill="#1F190E" stroke="#C9A227" stroke-width="1.2" />
+    <circle cx="241" cy="342" r="7.8" fill="#C9A227" />
+    <text x="241" y="345.5" text-anchor="middle" fill="#0C0B0A" font-size="9.2" font-weight="800" font-family="Inter, sans-serif">2</text>
+    <text x="303" y="345.5" text-anchor="middle" fill="#F4E8C8" font-size="9.5" font-weight="700" font-family="Inter, sans-serif">AG-UI / WS / SSE</text>
+
+    <!-- Edge: General Bot <-> Platform Core -->
+    <path d="M466 192V278" stroke="#85AEC8" stroke-width="1.8" marker-start="url(#arrWater)" marker-end="url(#arrWater)" />
+    <rect x="385" y="226" width="162" height="24" rx="12" fill="#17232E" stroke="#5B8FB0" stroke-width="1.1" />
+    <text x="466" y="241.5" text-anchor="middle" fill="#EEF4F8" font-size="9.2" font-weight="700" font-family="Inter, sans-serif">AG-UI Delegation</text>
+
+    <!-- Edge 3: CRM Expert <-> Platform Core -->
+    <path d="M642 192V278" stroke="#D9B95C" stroke-width="2" marker-start="url(#arrGold)" marker-end="url(#arrGold)" />
+    <rect x="553" y="226" width="188" height="24" rx="12" fill="#251E11" stroke="#C9A227" stroke-width="1.2" />
+    <circle cx="567" cy="238" r="7.8" fill="#C9A227" />
+    <text x="567" y="241.5" text-anchor="middle" fill="#0C0B0A" font-size="9.2" font-weight="800" font-family="Inter, sans-serif">3</text>
+    <text x="655" y="241.5" text-anchor="middle" fill="#F2EFE9" font-size="9.1" font-weight="700" font-family="Inter, sans-serif">AG-UI Handoff · A2A 1.0</text>
+
+    <!-- Edge: A2A between agents -->
+    <path d="M528 148H582" stroke="#85AEC8" stroke-width="1.4" stroke-dasharray="3 3" marker-start="url(#arrWater)" marker-end="url(#arrWater)" />
+    <rect x="530" y="124" width="50" height="17" rx="4" fill="#0C0B0A" />
+    <text x="555" y="136" text-anchor="middle" fill="#B3CDDE" font-size="9" font-weight="600" font-family="Inter, sans-serif">A2A</text>
+
+    <!-- Observability & Infra Edges -->
+    <path d="M466 104V28H1154V311H1140" stroke="#85AEC8" stroke-width="1.4" marker-end="url(#arrWater)" />
+    <rect x="688" y="18" width="186" height="20" rx="10" fill="#17232E" stroke="#3B7095" />
+    <text x="781" y="31.5" text-anchor="middle" fill="#EEF4F8" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">Golden Q&amp;A Regression Test</text>
+
+    <path d="M490 104V50H1051V120" stroke="#85AEC8" stroke-width="1.4" marker-end="url(#arrWater)" />
+    <rect x="745" y="41" width="60" height="17" rx="8" fill="#17232E" stroke="#3B7095" />
+    <text x="775" y="53" text-anchor="middle" fill="#B3CDDE" font-size="9" font-weight="700" font-family="Inter, sans-serif">OTel</text>
+
+    <path d="M678 104V82H916V134H962" stroke="#85AEC8" stroke-width="1.4" marker-end="url(#arrWater)" />
+    <rect x="773" y="73" width="60" height="17" rx="8" fill="#17232E" stroke="#3B7095" />
+    <text x="803" y="85" text-anchor="middle" fill="#B3CDDE" font-size="9" font-weight="700" font-family="Inter, sans-serif">OTel</text>
+
+    <path d="M888 326H916V156H962" stroke="#85AEC8" stroke-width="1.4" marker-end="url(#arrWater)" />
+    <path d="M1051 196V268" stroke="#85AEC8" stroke-width="1.5" marker-end="url(#arrWater)" />
+
+    <!-- Actors -->
+    <rect x="78" y="14" width="80" height="42" rx="21" fill="url(#ownGrad)" stroke="#C9A227" stroke-width="1.5" />
+    <text x="118" y="39" text-anchor="middle" fill="#F2EFE9" font-size="12" font-weight="700" font-family="Inter, sans-serif">Manager</text>
+
+    <rect x="198" y="14" width="80" height="42" rx="21" fill="url(#ownGrad)" stroke="#C9A227" stroke-width="1.5" />
+    <text x="238" y="39" text-anchor="middle" fill="#F2EFE9" font-size="12" font-weight="700" font-family="Inter, sans-serif">User</text>
+
+    <!-- Workspace Apps -->
+    <rect x="64" y="154" width="108" height="154" rx="12" fill="url(#ownGrad)" stroke="#C9A227" stroke-width="1.6" />
+    <rect x="64" y="154" width="108" height="4" rx="2" fill="#D9B95C" />
+    <text x="118" y="216" text-anchor="middle" fill="#F2EFE9" font-size="13" font-weight="800" font-family="Inter, sans-serif">Approval</text>
+    <text x="118" y="233" text-anchor="middle" fill="#F2EFE9" font-size="13" font-weight="800" font-family="Inter, sans-serif">Center</text>
+    <rect x="82" y="246" width="72" height="19" rx="9" fill="rgba(217,185,92,0.18)" />
+    <text x="118" y="259" text-anchor="middle" fill="#E8D28F" font-size="9" font-weight="700" font-family="Inter, sans-serif">Async HITL</text>
+
+    <rect x="184" y="154" width="108" height="154" rx="12" fill="url(#sharedGrad)" stroke="#5B8FB0" stroke-width="1.5" />
+    <text x="238" y="210" text-anchor="middle" fill="#F2EFE9" font-size="13" font-weight="800" font-family="Inter, sans-serif">Chat UI</text>
+    <text x="238" y="228" text-anchor="middle" fill="#F2EFE9" font-size="13" font-weight="800" font-family="Inter, sans-serif">Portal</text>
+    <text x="238" y="246" text-anchor="middle" fill="#B3CDDE" font-size="9.5" font-family="ui-monospace, monospace">Next.js · /ws</text>
+    <rect x="204" y="258" width="68" height="19" rx="9" fill="rgba(91,143,176,0.2)" />
+    <text x="238" y="271" text-anchor="middle" fill="#D8E6EF" font-size="9" font-weight="600" font-family="Inter, sans-serif">Embedded</text>
+
+    <!-- Domain Experts -->
+    <rect x="392" y="106" width="134" height="84" rx="13" fill="url(#sharedGrad)" stroke="#5B8FB0" stroke-width="1.5" />
+    <text x="459" y="141" text-anchor="middle" fill="#F2EFE9" font-size="13.5" font-weight="800" font-family="Inter, sans-serif">General Bot</text>
+    <text x="459" y="159" text-anchor="middle" fill="#B3CDDE" font-size="10" font-family="Inter, sans-serif">LangGraph · Q&amp;A</text>
+    <text x="459" y="175" text-anchor="middle" fill="#85AEC8" font-size="9" font-family="ui-monospace, monospace">/v2/runs</text>
+
+    <rect x="584" y="106" width="134" height="84" rx="13" fill="url(#ownGrad)" stroke="#D9B95C" stroke-width="1.8" />
+    <rect x="584" y="106" width="134" height="4" rx="2" fill="#D9B95C" />
+    <text x="651" y="140" text-anchor="middle" fill="#F2EFE9" font-size="13.5" font-weight="800" font-family="Inter, sans-serif">CRM Expert</text>
+    <text x="651" y="158" text-anchor="middle" fill="#E8D28F" font-size="10" font-family="Inter, sans-serif">First Expert · Mastra</text>
+    <text x="651" y="174" text-anchor="middle" fill="#ABA499" font-size="8.8" font-family="ui-monospace, monospace">KB MCP · API MCP</text>
+
+    <rect x="734" y="106" width="84" height="84" rx="13" fill="rgba(255,255,255,0.02)" stroke="#5C5952" stroke-width="1.4" stroke-dasharray="4 4" />
+    <text x="776" y="144" text-anchor="middle" fill="#CFC9BB" font-size="12" font-weight="700" font-family="Inter, sans-serif">IT / HR</text>
+    <text x="776" y="161" text-anchor="middle" fill="#7E7A70" font-size="9" font-family="Inter, sans-serif">Planned</text>
+
+    <!-- Platform Core -->
+    <rect x="372" y="280" width="516" height="100" rx="15" fill="url(#coreGrad)" stroke="#D9B95C" stroke-width="2" />
+    <rect x="372" y="280" width="516" height="5" rx="2" fill="#D9B95C" />
+    <text x="394" y="308" fill="#F2EFE9" font-size="15.5" font-weight="800" font-family="Inter, sans-serif">Multi-Agent Platform Core</text>
+    <text x="870" y="308" text-anchor="end" fill="#E8D28F" font-size="9.8" font-weight="600" font-family="Inter, sans-serif">Mastra Orchestrator · Bedrock · Entra ID</text>
+
+    <rect x="394" y="324" width="88" height="22" rx="6" fill="rgba(255,255,255,0.07)" />
+    <text x="438" y="338.5" text-anchor="middle" fill="#F2EFE9" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">Orchestration</text>
+
+    <rect x="488" y="324" width="84" height="22" rx="6" fill="rgba(255,255,255,0.07)" />
+    <text x="530" y="338.5" text-anchor="middle" fill="#F2EFE9" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">Conversation</text>
+
+    <rect x="578" y="324" width="76" height="22" rx="6" fill="rgba(255,255,255,0.07)" />
+    <text x="616" y="338.5" text-anchor="middle" fill="#F2EFE9" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">KB Allowlist</text>
+
+    <rect x="660" y="324" width="66" height="22" rx="6" fill="rgba(255,255,255,0.07)" />
+    <text x="693" y="338.5" text-anchor="middle" fill="#F2EFE9" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">AI Guard</text>
+
+    <rect x="732" y="324" width="54" height="22" rx="6" fill="rgba(255,255,255,0.07)" />
+    <text x="759" y="338.5" text-anchor="middle" fill="#F2EFE9" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">Audit</text>
+
+    <rect x="794" y="316" width="76" height="48" rx="8" fill="#12100E" stroke="rgba(217,185,92,0.55)" stroke-width="1.2" />
+    <ellipse cx="832" cy="326" rx="14" ry="4" fill="none" stroke="#D9B95C" stroke-width="1.2" />
+    <path d="M818 326v14c0 2.2 6.3 4 14 4s14-1.8 14-4v-14" fill="none" stroke="#D9B95C" stroke-width="1.2" />
+    <text x="832" y="357" text-anchor="middle" fill="#F4E8C8" font-size="7.8" font-weight="700" font-family="Inter, sans-serif">PG Single Writer</text>
+
+    <text x="394" y="366" fill="#ABA499" font-size="9.2" font-family="Inter, sans-serif">Sole state writer · Zero low-code runtime · Encrypted per-user OAuth store</text>
+
+    <!-- Observability Nodes -->
+    <rect x="964" y="122" width="174" height="72" rx="12" fill="url(#sharedGrad)" stroke="#5B8FB0" stroke-width="1.5" />
+    <text x="1051" y="155" text-anchor="middle" fill="#F2EFE9" font-size="13.5" font-weight="800" font-family="Inter, sans-serif">Langfuse</text>
+    <text x="1051" y="173" text-anchor="middle" fill="#B3CDDE" font-size="9.5" font-family="Inter, sans-serif">Traces · Run Correlation</text>
+
+    <rect x="964" y="270" width="174" height="82" rx="12" fill="url(#ownGrad)" stroke="#C9A227" stroke-width="1.6" />
+    <rect x="964" y="270" width="174" height="4" rx="2" fill="#D9B95C" />
+    <text x="1051" y="308" text-anchor="middle" fill="#F2EFE9" font-size="13.5" font-weight="800" font-family="Inter, sans-serif">Agent Evaluation</text>
+    <text x="1051" y="326" text-anchor="middle" fill="#E8D28F" font-size="9.5" font-family="Inter, sans-serif">Scheduled Quality Scoring</text>
+  </g>
+</svg>

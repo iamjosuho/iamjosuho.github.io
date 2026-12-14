@@ -22,13 +22,15 @@ draft: false
 
 整個平台分成五個職責清楚的層次：
 
+![Always-on Multi-Agent 平台五層架構圖](../../assets/blog/always-on-multi-agent-architecture/architecture.svg)
+
 | 層級 | 核心元件 | 職責與設計重點 |
 | --- | --- | --- |
 | Experience Layer | Next.js Portal、企業入口嵌入、WebSocket Gateway | 統一對話介面、專案脈絡與串流回應，讓使用者透過自然語言意圖直接觸發後端系統 |
 | Platform Core | Mastra Orchestrator、Entra ID、AI Guard、PostgreSQL | 平台大腦與單一資料寫入者（Single Writer），掌控對話歷史、知識庫白名單、加密 OAuth 憑證與稽核日誌 |
 | Protocol Bus | AG-UI 1.0、A2A 1.0、MCP（HTTP / SSE / WS / JSON-RPC） | 把平台核心與各領域代理、工具伺服器徹底解耦 |
 | Domain Experts | 通用問答 Bot（LangGraph）、CRM 專家（Mastra）等 | 各自只擁有最小必要的工具與知識庫，不互相干擾 |
-| Observability & Infra | Langfuse、Log Analytics、AI-Judge、EKS / Terraform / ArgoCD | 集中追蹤 Trace、執行 Golden Q&A 回歸測試，並透過 GitOps 管理部署與密鑰 |
+| Observability & Infra | Langfuse、Agent Evaluation、EKS / Terraform / ArgoCD | 集中追蹤 Trace、執行 Golden Q&A 回歸評測，並透過 GitOps 管理部署與密鑰 |
 
 這套分層裡有兩個我們特別堅持的原則。第一是 PostgreSQL 單一寫入者（Single Writer）：不管底下掛了多少專家代理，所有對話紀錄、工具呼叫與稽核事件一律由平台核心統一寫入，避免多服務各自維護狀態造成資料分裂。第二是把「體驗入口」與「專家實作」完全拆開，專家團隊不需要懂前端，也不用自己重做登入、對話紀錄與安全護欄。
 
@@ -94,14 +96,14 @@ experts:
       description: Handle domain-specific inquiries and guided support directly.
 ```
 
-## 推進到生產環境時的幾個務實取捨
+## 上線前的現實取捨與收斂
 
-從原型一路做到 Staging 準備上線，過程中也踩過不少現實的坑，這裡記下幾個我覺得最值得提前想清楚的地方。
+把架構圖畫漂亮很容易，真正決定平台能不能從 Staging 活進日常營運的，通常是幾個不起眼的工程細節。
 
-第一是細粒度審批的邊界。如果每個底層子工具都要求人工確認，使用者點確認點到煩，反而不想用；實務上比較好的做法是把需要把關的動作收斂成明確的提案工具（例如 `propose_approval_request`），只在關鍵寫入點停下來。
+第一是細粒度審批的拿捏。如果底層每一個寫入工具都跳出來要人確認，使用者點兩次就煩了，最後乾脆回去自己填表單；比較務實的做法，是把需要把關的動作收斂成明確的提案工具（例如 `propose_approval_request`），只在真正會改動關鍵資料的節點停下來。
 
-第二是外部系統的身分對應。有些企業內部系統初期只能發放環境共用的 Service Token，這會導致外部系統看到的單據建立者是服務帳號而不是真實員工，因此在設計稽核與審批 payload 時，一定要把發起人的身分資訊顯式帶進去。
+第二是外部系統的身分對應。許多企業舊系統初期只願意發環境共用的 Service Token，這會讓下游系統的稽核日誌把所有申請都記在服務帳號名下。遇到這種限制，平台核心在組裝審批與稽核 payload 時，就必須主動把真實發起人的身分資訊帶進去，事後才查得到帳。
 
-第三是上線節奏。與其一次把所有部門的功能都搬上來，我們選擇先從痛點最明確、資料最完整的單一領域（例如先挑出佔比近 19% 的三個高頻自助流程）切入，把 Staging 的回歸測試、觀測追蹤與安全護欄全部跑穩，再依序擴展到其他部門並逐步讓舊流程退場。
+第三是切入的順序。與其一口氣把 IT、HR、業務所有流程同時搬上平台，不如先鎖定痛點最集中、歷史工單最清楚的單一領域，先挑出像請假代理、重開商機、更新預估結案日這類佔比近兩成的高頻自助流程打通。等合約測試、Langfuse 追蹤與安全護欄在真實流量下都跑順了，再透過設定檔把下一個專家接進來。
 
-回過頭看，打造 Always-on Multi-Agent 平台最花心力的地方，其實很少是模型本身，而是怎麼把對話控制權、權限邊界、非同步審批與可觀測性，紮實地做進每天都能穩定交付的工程基礎設施裡。
+這幾個月重構這套平台下來，我越來越確定一件事：當使用者能直接用自然語言表達意圖，系統後端又接得夠穩，大家就真的不會再想打開五六個不同的管理後台一個一個點表單了。而我們做平台團隊的價值，就是把登入、權限、審批與稽核這層底座先鋪平，讓每一個重複出現的日常流程，都能用最低的成本變成下一個可靠的領域專家。
