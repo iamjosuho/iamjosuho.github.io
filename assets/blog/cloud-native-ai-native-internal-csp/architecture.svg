@@ -1,0 +1,148 @@
+<svg viewBox="0 0 1190 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11100E" />
+      <stop offset="100%" stop-color="#0C0B0A" />
+    </linearGradient>
+    <linearGradient id="goldCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#272013" />
+      <stop offset="100%" stop-color="#18140D" />
+    </linearGradient>
+    <linearGradient id="controlCardGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2D2414" />
+      <stop offset="100%" stop-color="#17130C" />
+    </linearGradient>
+    <linearGradient id="waterCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#17232E" />
+      <stop offset="100%" stop-color="#111921" />
+    </linearGradient>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="rgba(237,234,227,0.065)" />
+    </pattern>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1.5 1.5L8.5 5L1.5 8.5" fill="none" stroke="#D9B95C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arrWater" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1.5 1.5L8.5 5L1.5 8.5" fill="none" stroke="#85AEC8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1190" height="540" rx="14" fill="url(#bgGrad)" />
+  <rect width="1190" height="540" rx="14" fill="url(#dotGrid)" />
+
+  <!-- Top Header & Legend -->
+  <text x="34" y="32" fill="#D9B95C" font-size="11" font-weight="700" letter-spacing="1.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">INTERNAL CSP · CLOUD NATIVE + AI NATIVE PLATFORM ARCHITECTURE</text>
+  <rect x="698" y="21" width="11" height="11" rx="3" fill="#D9B95C" />
+  <text x="716" y="30.5" fill="#CFC9BB" font-size="11" font-weight="600" font-family="Inter, -apple-system, sans-serif">Internal CSP Control Plane &amp; Guardrails</text>
+  <rect x="974" y="21" width="11" height="11" rx="3" fill="#5B8FB0" />
+  <text x="992" y="30.5" fill="#CFC9BB" font-size="11" font-weight="600" font-family="Inter, -apple-system, sans-serif">Tenants &amp; Underlying Infra</text>
+  <line x1="34" y1="44" x2="1156" y2="44" stroke="rgba(237,234,227,0.1)" stroke-width="1" />
+
+  <g transform="translate(0, 54)">
+    <!-- Layer 1: Tenants -->
+    <rect x="44" y="6" width="346" height="58" rx="11" fill="url(#waterCardGrad)" stroke="#5B8FB0" stroke-width="1.5" />
+    <text x="217" y="31" text-anchor="middle" fill="#F2EFE9" font-size="13" font-weight="700" font-family="Inter, -apple-system, sans-serif">Vibe Coders / Business Units</text>
+    <text x="217" y="49" text-anchor="middle" fill="#B3CDDE" font-size="10.5" font-family="Inter, -apple-system, sans-serif">Internal Tools · Rapid Prototypes</text>
+
+    <rect x="422" y="6" width="346" height="58" rx="11" fill="url(#waterCardGrad)" stroke="#5B8FB0" stroke-width="1.5" />
+    <text x="595" y="31" text-anchor="middle" fill="#F2EFE9" font-size="13" font-weight="700" font-family="Inter, -apple-system, sans-serif">Web App Engineers</text>
+    <text x="595" y="49" text-anchor="middle" fill="#B3CDDE" font-size="10.5" font-family="Inter, -apple-system, sans-serif">Shift-Left Product Delivery</text>
+
+    <rect x="800" y="6" width="346" height="58" rx="11" fill="url(#waterCardGrad)" stroke="#5B8FB0" stroke-width="1.5" />
+    <text x="973" y="31" text-anchor="middle" fill="#F2EFE9" font-size="13" font-weight="700" font-family="Inter, -apple-system, sans-serif">AI Coding Agents (MCP / CLI)</text>
+    <text x="973" y="49" text-anchor="middle" fill="#B3CDDE" font-size="10.5" font-family="Inter, -apple-system, sans-serif">Automated Provisioning &amp; Deployments</text>
+
+    <!-- Arrows: Layer 1 -> Self-Service Band -->
+    <path d="M217 64V85" stroke="#85AEC8" stroke-width="1.6" marker-end="url(#arrWater)" />
+    <path d="M595 64V85" stroke="#85AEC8" stroke-width="1.6" marker-end="url(#arrWater)" />
+    <path d="M973 64V85" stroke="#85AEC8" stroke-width="1.6" marker-end="url(#arrWater)" />
+
+    <!-- Self-Service Band -->
+    <rect x="44" y="88" width="1102" height="32" rx="9" fill="rgba(217,185,92,0.09)" stroke="rgba(217,185,92,0.42)" stroke-dasharray="4 4" />
+    <text x="64" y="108" fill="#E8D28F" font-size="10" font-weight="700" letter-spacing="1.2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">SELF-SERVICE INTERFACE</text>
+    <text x="1126" y="108" text-anchor="end" fill="#F2EFE9" font-size="10.5" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Web Portal · CLI · platform.yaml · MCP Server</text>
+
+    <!-- Arrows: Self-Service Band -> Layer 2 -->
+    <path d="M173 120V143" stroke="#D9B95C" stroke-width="1.7" marker-end="url(#arrGold)" />
+    <path d="M455 120V143" stroke="#D9B95C" stroke-width="1.7" marker-end="url(#arrGold)" />
+    <path d="M737 120V143" stroke="#D9B95C" stroke-width="1.7" marker-end="url(#arrGold)" />
+    <path d="M1019 120V143" stroke="#D9B95C" stroke-width="1.7" marker-end="url(#arrGold)" />
+
+    <!-- Layer 2 Frame: Unified Edge, Zero Trust & AI Gateway -->
+    <rect x="32" y="146" width="1126" height="100" rx="14" fill="rgba(255,255,255,0.018)" stroke="rgba(217,185,92,0.28)" stroke-dasharray="5 5" />
+    <text x="48" y="164" fill="#E8D28F" font-size="10" font-weight="700" letter-spacing="1.3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">UNIFIED EDGE, ZERO TRUST &amp; AI GATEWAY</text>
+
+    <rect x="44" y="173" width="258" height="62" rx="11" fill="url(#goldCardGrad)" stroke="#C9A227" stroke-width="1.5" />
+    <text x="173" y="199" text-anchor="middle" fill="#F2EFE9" font-size="13" font-weight="700" font-family="Inter, -apple-system, sans-serif">Corporate DNS &amp; TLS</text>
+    <text x="173" y="218" text-anchor="middle" fill="#E8D28F" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">*.apps / *.lab</text>
+
+    <rect x="326" y="173" width="258" height="62" rx="11" fill="url(#goldCardGrad)" stroke="#C9A227" stroke-width="1.5" />
+    <text x="455" y="199" text-anchor="middle" fill="#F2EFE9" font-size="13" font-weight="700" font-family="Inter, -apple-system, sans-serif">Central WAF &amp; Firewall</text>
+    <text x="455" y="218" text-anchor="middle" fill="#E8D28F" font-size="10.5" font-family="Inter, -apple-system, sans-serif">DDoS · Egress Rules</text>
+
+    <rect x="608" y="173" width="258" height="62" rx="11" fill="url(#goldCardGrad)" stroke="#C9A227" stroke-width="1.5" />
+    <text x="737" y="199" text-anchor="middle" fill="#F2EFE9" font-size="13" font-weight="700" font-family="Inter, -apple-system, sans-serif">Zero Trust SSO Proxy</text>
+    <text x="737" y="218" text-anchor="middle" fill="#E8D28F" font-size="10.5" font-family="Inter, -apple-system, sans-serif">Entra ID / Okta default</text>
+
+    <rect x="890" y="173" width="256" height="62" rx="11" fill="url(#goldCardGrad)" stroke="#C9A227" stroke-width="1.5" />
+    <text x="1018" y="199" text-anchor="middle" fill="#F2EFE9" font-size="13" font-weight="700" font-family="Inter, -apple-system, sans-serif">Enterprise AI Gateway</text>
+    <text x="1018" y="218" text-anchor="middle" fill="#E8D28F" font-size="10.5" font-family="Inter, -apple-system, sans-serif">Routing · PII · Audit</text>
+
+    <!-- Arrows: Layer 2 -> Layer 3 -->
+    <path d="M173 246V266" stroke="#D9B95C" stroke-width="1.8" marker-end="url(#arrGold)" />
+    <path d="M455 246V266" stroke="#D9B95C" stroke-width="1.8" marker-end="url(#arrGold)" />
+    <path d="M737 246V266" stroke="#D9B95C" stroke-width="1.8" marker-end="url(#arrGold)" />
+    <path d="M1018 246V266" stroke="#D9B95C" stroke-width="1.8" marker-end="url(#arrGold)" />
+
+    <!-- Layer 3 Frame: Internal CSP Control Plane & Guardrails (Highlighted) -->
+    <rect x="32" y="269" width="1126" height="104" rx="14" fill="rgba(217,185,92,0.045)" stroke="#D9B95C" stroke-width="1.6" />
+    <text x="48" y="287" fill="#D9B95C" font-size="10" font-weight="700" letter-spacing="1.3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">INTERNAL CSP CONTROL PLANE &amp; GUARDRAILS</text>
+
+    <rect x="44" y="296" width="258" height="64" rx="11" fill="url(#controlCardGrad)" stroke="#D9B95C" stroke-width="1.7" />
+    <rect x="44" y="296" width="258" height="3.5" rx="1.5" fill="#D9B95C" />
+    <text x="173" y="323" text-anchor="middle" fill="#F2EFE9" font-size="13" font-weight="700" font-family="Inter, -apple-system, sans-serif">App Runtime &amp; Lifecycle</text>
+    <text x="173" y="343" text-anchor="middle" fill="#F4E8C8" font-size="10.5" font-family="Inter, -apple-system, sans-serif">Sandbox → Beta → Prod</text>
+
+    <rect x="326" y="296" width="258" height="64" rx="11" fill="url(#controlCardGrad)" stroke="#D9B95C" stroke-width="1.7" />
+    <rect x="326" y="296" width="258" height="3.5" rx="1.5" fill="#D9B95C" />
+    <text x="455" y="323" text-anchor="middle" fill="#F2EFE9" font-size="13" font-weight="700" font-family="Inter, -apple-system, sans-serif">Policy-as-Code &amp; Secrets</text>
+    <text x="455" y="343" text-anchor="middle" fill="#F4E8C8" font-size="10.5" font-family="Inter, -apple-system, sans-serif">OPA · Kyverno · Vault</text>
+
+    <rect x="608" y="296" width="258" height="64" rx="11" fill="url(#controlCardGrad)" stroke="#D9B95C" stroke-width="1.7" />
+    <rect x="608" y="296" width="258" height="3.5" rx="1.5" fill="#D9B95C" />
+    <text x="737" y="323" text-anchor="middle" fill="#F2EFE9" font-size="13" font-weight="700" font-family="Inter, -apple-system, sans-serif">FinOps &amp; Circuit Breakers</text>
+    <text x="737" y="343" text-anchor="middle" fill="#F4E8C8" font-size="10.5" font-family="Inter, -apple-system, sans-serif">Quota · Scale-to-Zero · TTL</text>
+
+    <rect x="890" y="296" width="256" height="64" rx="11" fill="url(#controlCardGrad)" stroke="#D9B95C" stroke-width="1.7" />
+    <rect x="890" y="296" width="256" height="3.5" rx="1.5" fill="#D9B95C" />
+    <text x="1018" y="323" text-anchor="middle" fill="#F2EFE9" font-size="13" font-weight="700" font-family="Inter, -apple-system, sans-serif">Observability &amp; SLO</text>
+    <text x="1018" y="343" text-anchor="middle" fill="#F4E8C8" font-size="10.5" font-family="Inter, -apple-system, sans-serif">OTel · Auto-Triage</text>
+
+    <!-- Arrows: Layer 3 -> Layer 4 -->
+    <path d="M173 373V393" stroke="#85AEC8" stroke-width="1.7" marker-end="url(#arrWater)" />
+    <path d="M455 373V393" stroke="#85AEC8" stroke-width="1.7" marker-end="url(#arrWater)" />
+    <path d="M737 373V393" stroke="#85AEC8" stroke-width="1.7" marker-end="url(#arrWater)" />
+    <path d="M1018 373V393" stroke="#85AEC8" stroke-width="1.7" marker-end="url(#arrWater)" />
+
+    <!-- Layer 4 Frame: Underlying Multi-Cloud & AI Infrastructure -->
+    <rect x="32" y="396" width="1126" height="86" rx="14" fill="rgba(133,174,200,0.025)" stroke="rgba(133,174,200,0.28)" stroke-dasharray="5 5" />
+    <text x="48" y="413" fill="#85AEC8" font-size="10" font-weight="700" letter-spacing="1.3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">UNDERLYING MULTI-CLOUD &amp; AI INFRASTRUCTURE</text>
+
+    <rect x="44" y="421" width="258" height="50" rx="10" fill="url(#waterCardGrad)" stroke="#5B8FB0" stroke-width="1.4" />
+    <text x="173" y="443" text-anchor="middle" fill="#F2EFE9" font-size="12.5" font-weight="700" font-family="Inter, -apple-system, sans-serif">Public Clouds</text>
+    <text x="173" y="460" text-anchor="middle" fill="#B3CDDE" font-size="10" font-family="Inter, -apple-system, sans-serif">AWS · GCP · Azure</text>
+
+    <rect x="326" y="421" width="258" height="50" rx="10" fill="url(#waterCardGrad)" stroke="#5B8FB0" stroke-width="1.4" />
+    <text x="455" y="443" text-anchor="middle" fill="#F2EFE9" font-size="12.5" font-weight="700" font-family="Inter, -apple-system, sans-serif">Compute Primitives</text>
+    <text x="455" y="460" text-anchor="middle" fill="#B3CDDE" font-size="10" font-family="Inter, -apple-system, sans-serif">K8s · Cloud Run</text>
+
+    <rect x="608" y="421" width="258" height="50" rx="10" fill="url(#waterCardGrad)" stroke="#5B8FB0" stroke-width="1.4" />
+    <text x="737" y="443" text-anchor="middle" fill="#F2EFE9" font-size="12.5" font-weight="700" font-family="Inter, -apple-system, sans-serif">Managed Data</text>
+    <text x="737" y="460" text-anchor="middle" fill="#B3CDDE" font-size="10" font-family="Inter, -apple-system, sans-serif">Postgres · Redis · S3</text>
+
+    <rect x="890" y="421" width="256" height="50" rx="10" fill="url(#waterCardGrad)" stroke="#5B8FB0" stroke-width="1.4" />
+    <text x="1018" y="443" text-anchor="middle" fill="#F2EFE9" font-size="12.5" font-weight="700" font-family="Inter, -apple-system, sans-serif">AI Compute &amp; APIs</text>
+    <text x="1018" y="460" text-anchor="middle" fill="#B3CDDE" font-size="10" font-family="Inter, -apple-system, sans-serif">Cloud LLM · On-Prem GPU</text>
+  </g>
+</svg>

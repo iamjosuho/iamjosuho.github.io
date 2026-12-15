@@ -7,6 +7,13 @@
     <description>Multi-Agent 平台、雲端架構、GitOps 與工程管理實戰筆記。</description>
     <language>zh-TW</language>
     <item>
+      <title>Cloud Native + AI Native 之後：雲端、SRE 與 DevOps 工程師會變成企業內部 CSP 嗎？</title>
+      <link>https://josuho.com/blog/cloud-native-ai-native-internal-csp/</link>
+      <guid>https://josuho.com/blog/cloud-native-ai-native-internal-csp/</guid>
+      <pubDate>Tue, 15 Dec 2026 16:00:00 GMT</pubDate>
+      <description>當 Vibe Coding 讓每個部門都能快速產出應用，Web App 工程師持續左移卻沒時間摸透底層雲端與資安，雲端、DevOps 與 SRE 的角色正從接工單維運，轉型成替內部打造自服務、集中控管安全網域與成本護欄的「企業內部 CSP」。</description>
+    </item>
+    <item>
       <title>先別蓋工廠：AI Agent 研發團隊該懂的 Software Factory（圖文筆記）</title>
       <link>https://josuho.com/blog/dont-build-a-software-factory/</link>
       <guid>https://josuho.com/blog/dont-build-a-software-factory/</guid>
